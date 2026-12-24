@@ -36,7 +36,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..800,50;1,9..144,400..800,50&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles/main.css?v=20261208b" />
+<link rel="preload" href="assets/logo-hy-script.avif" as="image" type="image/avif" fetchpriority="high" />
+<link rel="stylesheet" href="styles/main.css?v=20261224n" />
 <link rel="icon" type="image/png" href="assets/logo-hy.png" />
 <!-- first-screen images: start downloading immediately (keep ?v in sync with ASSET_V in app.js) -->
 <link rel="preload" as="image" href="assets/objects/notebook.avif?v=20261121b" fetchpriority="high" />
@@ -61,10 +62,37 @@
   <!-- Hero — the desk. The notebook carries her name, title and tagline; objects are
        built from content.js `kit`; the headphones open her playlist (scripts/music.js). Desktop: drag objects
        around, click to play. Mobile: tap-to-play grid. -->
-  <!-- Personal brand mark, top right (transparent PNG); links back to the top -->
+  <!-- Personal brand mark, top left; links back to the top. Her own image (assets/logo-hy-script.avif), shown
+       through a pen line that follows her stroke, so the mark writes itself on every visit (CSS: .brand__pen):
+       down the h, up and over its hump, down to the point, up to the y, then its tail; the star twinkles last.
+       The pen (20 wide) covers every inked pixel, so once written it is exactly her image. Without CSS or with
+       reduced motion it is simply there. -->
   <a class="brand" href="#top" aria-label="Harshitha Yeduvaka, back to top">
-    <img src="assets/logo-hy.avif" alt="" width="200" height="140" fetchpriority="high" />
+    <svg class="brand__mark" viewBox="0 0 352 598" width="352" height="598" aria-hidden="true" focusable="false">
+      <defs>
+        <mask id="brandInk" maskUnits="userSpaceOnUse" x="0" y="0" width="352" height="598">
+          <path class="brand__pen" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"
+            d="M30.5 27 C30.5 62.5 30.2 185.2 30.6 240 C31 294.8 31.6 330 33 356 C34.4 382 37.4 387.3 39 396 C40.6 404.7 41.9 406 42.5 408 C43.5 401.7 46.5 383.7 48.5 370 C50.5 356.3 51.9 338.8 54.5 326 C57.1 313.2 60.1 303 64 293 C67.9 283 72.5 271 78 266 C83.5 261 90.5 259.8 97 263 C103.5 266.2 110.3 277.2 117 285 C123.7 292.8 130.3 301.5 137 310 C143.7 318.5 150.5 328.2 157 336 C163.5 343.8 171.4 352.3 176 357 C180.6 361.7 183.1 362.8 184.5 364 C187.3 359.8 197.2 347.3 201.5 339 C205.8 330.7 207.7 322.5 210.5 314 C213.3 305.5 216.2 296.5 218.5 288 C220.8 279.5 222.8 272.3 224.5 263 C226.2 253.7 227.9 240.3 228.8 232 C229.8 223.7 230 216.2 230.2 213 C231 218.2 232.6 233.8 234.8 244 C237 254.2 240.7 265 243.5 274 C246.3 283 248.8 290 251.5 298 C254.2 306 257.1 314 260 322 C262.9 330 266.2 338 269 346 C271.8 354 274.4 362 277 370 C279.6 378 281.9 386 284.5 394 C287.1 402 290.1 410 292.5 418 C294.9 426 297 434 299.2 442 C301.4 450 303.5 458 305.5 466 C307.5 474 309.4 482 311.2 490 C313 498 314.9 506 316.5 514 C318.1 522 319.4 530 320.6 538 C321.9 546 323.3 556.5 324 562 C324.7 567.5 324.8 569.5 325 571"/>
+        </mask>
+        <clipPath id="brandStar"><circle cx="291.5" cy="191" r="32"/></clipPath>
+      </defs>
+      <image href="assets/logo-hy-script.avif" width="352" height="598" mask="url(#brandInk)"/>
+      <g class="brand__star"><image href="assets/logo-hy-script.avif" width="352" height="598" clip-path="url(#brandStar)"/></g>
+    </svg>
   </a>
+  <!-- the menu: a box in the middle (Work, Case studies, About) and Contact + CV on the right
+       (scrolls away with the page, like the logo). Phones: Contact + CV beside the logo, the box below. -->
+  <nav class="topnav" aria-label="Main">
+    <ul class="topnav__main">
+      <li><a href="#p03">Work</a></li>
+      <li><a href="#p05">Case studies</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+    <ul class="topnav__side">
+      <li><a href="#close">Contact</a></li>
+      <li><a class="topnav__cv" href="resume.pdf" id="navCv" target="_blank" rel="noopener">CV<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+    </ul>
+  </nav>
 
   <header class="hero desk" id="top">
     <h1 class="visually-hidden">Harshitha Yeduvaka, Marketing &amp; Growth</h1>
@@ -84,21 +112,30 @@
             <rect x="8" y="10" width="48" height="30" rx="2" fill="#fff"/>
             <path class="folder__front" d="M4 16a4 4 0 0 1 4-4h48a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="url(#folderFront)"/>
           </svg>
-          <span class="folder__name">stack</span>
+          <span class="folder__name">my tools</span>
         </button>
         <ul class="toolkit" id="toolkit" aria-label="Tools I use"></ul>
-        <!-- Chaos mode: name, title and tagline leave the notebook and land on the desk, a bit askew -->
-        <div class="chaos-ink" id="chaosInk" aria-hidden="true"></div>
+        <!-- when she's free: a small paper tag taped to the desk (phones: just under the desk).
+             The words come from content.js meta.availability (app.js passKit) -->
+        <p class="kit__tag" id="kitTag"><span class="kit__tag-tape" aria-hidden="true"></span><span class="kit__tag-text"><span class="kit__tag-line">Open to</span> <span class="kit__tag-line">marketing &amp; growth roles</span> <span class="kit__tag-line">from May 2027</span></span></p>
       </div>
-      <!-- Desk modes: tidy notebook vs. a little chaos -->
-      <div class="modes" role="group" aria-label="Desk style">
-        <button type="button" class="modes__btn" data-mode="notebook" aria-pressed="true" title="Notebook mode (tidy)">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(40 12 12)"><path d="M10 2.5h4V17l-2 4.5-2-4.5z"/><path d="M11.4 4v11.5"/><path d="M10 17h4"/></g></svg>
-          <span class="visually-hidden">Notebook mode</span>
+      <!-- How much to read: Quick read (a page: every section cut to its essentials) or Deep dive (an open book:
+           everything). Icon buttons (her icons); the name shows on hover/focus. app.js setRead -->
+      <div class="modes" role="group" aria-label="How much to read">
+        <button type="button" class="modes__btn" data-read="quick" aria-pressed="false" aria-label="Quick read">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M14.5 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V7.5z"/>
+            <path d="M14.5 3v3.8a1 1 0 0 0 1 1H19"/>
+            <path d="M8.3 12.1h7.3M8.3 15.1h4.4"/>
+          </svg>
         </button>
-        <button type="button" class="modes__btn" data-mode="chaos" aria-pressed="false" title="Tidy mode">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5V10.5M8.5 10.5h7v3h-7zM7 13.5h10l1 7.5H6zM9.5 15v6M12 15v6M14.5 15v6"/></svg>
-          <span class="visually-hidden">Tidy mode</span>
+        <button type="button" class="modes__btn" data-read="deep" aria-pressed="true" aria-label="Deep dive">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M2 4.6C6.5 4.2 10 5 12 7.5C14 5 17.5 4.2 22 4.6V19C18 19 14.5 19.4 12 21.2C9.5 19.4 6 19 2 19Z"/>
+            <path d="M12 7.5v13.7"/>
+            <path d="M4.9 9Q7.5 8.8 9.6 9.7M4.9 12Q7.5 11.8 9.6 12.7M4.9 15Q7.5 14.8 9.6 15.7"/>
+            <path d="M19.1 9Q16.5 8.8 14.4 9.7M19.1 12Q16.5 11.8 14.4 12.7M19.1 15Q16.5 14.8 14.4 15.7"/>
+          </svg>
         </button>
       </div>
       <p class="kit__note" id="kitNote" aria-live="polite"></p>
@@ -111,30 +148,30 @@
   <section class="pass" id="p03" aria-labelledby="p03-h">
     <div class="pass__grid">
       <div class="content">
-        <h2 id="p03-h" class="pass__title display">The Story So Far <span class="about-me__cmd" aria-hidden="true">✦</span></h2>
+        <h2 id="p03-h" class="pass__title display">The Story So Far <span class="about-me__cmd mark mark--star" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><defs><clipPath id="markStarClip"><path d="M12 2C12.4 9.6 14.4 11.6 22 12C14.4 12.4 12.4 14.4 12 22C11.6 14.4 9.6 12.4 2 12C9.6 11.6 11.6 9.6 12 2Z"/></clipPath><linearGradient id="markStarGlint"><stop offset="0" stop-color="#FFF6E6" stop-opacity="0"/><stop offset=".5" stop-color="#FFF6E6" stop-opacity=".95"/><stop offset="1" stop-color="#FFF6E6" stop-opacity="0"/></linearGradient><radialGradient id="markStarHalo"><stop offset="0" stop-color="#E9B97E" stop-opacity=".55"/><stop offset="1" stop-color="#E9B97E" stop-opacity="0"/></radialGradient></defs><g class="mark__body" transform="rotate(0 12 12) translate(12 12) scale(1) translate(-12 -12)"><circle class="mark__halo" cx="12" cy="12" r="12" opacity="0" fill="url(#markStarHalo)"/><path class="mark__star" d="M12 2C12.4 9.6 14.4 11.6 22 12C14.4 12.4 12.4 14.4 12 22C11.6 14.4 9.6 12.4 2 12C9.6 11.6 11.6 9.6 12 2Z"/><g clip-path="url(#markStarClip)"><g transform="rotate(25 12 12)"><rect class="mark__glint" x="-6.5" y="-6" width="5" height="36" fill="url(#markStarGlint)"/></g></g></g><g class="mark__mini" data-at="21 3" data-size=".3" transform="translate(21 3) rotate(0) scale(0) translate(-12 -12)"><path d="M12 2C12.4 9.6 14.4 11.6 22 12C14.4 12.4 12.4 14.4 12 22C11.6 14.4 9.6 12.4 2 12C9.6 11.6 11.6 9.6 12 2Z"/></g><g class="mark__mini" data-at="3 20.5" data-size=".22" transform="translate(3 20.5) rotate(0) scale(0) translate(-12 -12)"><path d="M12 2C12.4 9.6 14.4 11.6 22 12C14.4 12.4 12.4 14.4 12 22C11.6 14.4 9.6 12.4 2 12C9.6 11.6 11.6 9.6 12 2Z"/></g></svg></span></h2>
         <div class="flip" id="flip"></div>
       </div>
     </div>
   </section>
 
   <!-- PASS 05 — Projects -->
-  <section class="pass work-sec" id="p05" aria-labelledby="p05-h">
+  <!-- Case Studies: index cards in a recipe box (scripts/recipe-box.js, data: content.js `projects`).
+       Divider tabs by type of work; one card template; each card has a link, #case/<slug>. -->
+  <section class="pass cases" id="p05" aria-labelledby="p05-h">
     <div class="pass__grid">
       <div class="content">
-        <h2 id="p05-h" class="pass__title display">Case Studies <span class="about-me__cmd" aria-hidden="true">⌘</span></h2>
-        <div class="work" id="workList"></div>
+        <h2 id="p05-h" class="pass__title display">Case Studies <span class="about-me__cmd mark mark--cmd" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path class="mark__pen" pathLength="1" d="M8.75 18.5V5.5A3.25 3.25 0 1 0 5.5 8.75H18.5A3.25 3.25 0 1 0 15.25 5.5V18.5A3.25 3.25 0 1 0 18.5 15.25H5.5A3.25 3.25 0 1 0 8.75 18.5"/></svg></span></h2>
+        <div class="cases__box" id="workList"></div>
       </div>
     </div>
   </section>
 
   <!-- Off the Menu: "What makes me, me?" + "On My Shelf" merged into one section.
-       Marquee from content.js (`marquee`); letter text from `about`;
-       books from `books` (scripts/bookshelf.js). #books stays on the shelf so in-text links still land there. -->
+       Letter text from content.js `about`; books from `books` (scripts/bookshelf.js), all on one shelf. #books stays on the shelf so in-text links still land there. -->
   <section class="pass about-me" id="about" aria-labelledby="about-h">
     <div class="pass__grid">
       <div class="content">
-        <h2 id="about-h" class="pass__title display">Off the Menu <span class="about-me__cmd" aria-hidden="true">☺︎</span></h2>
-        <div class="marquee" id="marquee" tabindex="0" role="region" aria-label="Currently, at a glance (hover or focus to pause)"></div>
+        <h2 id="about-h" class="pass__title display">Off the Menu <span class="about-me__cmd about-me__cmd--face mark mark--face" aria-hidden="true"><svg viewBox="0 0 40 24" focusable="false"><line class="mark__arm" data-cx="8" data-side="-1" x2="6.5" transform="translate(3.02 10.18) rotate(-40)"/><line class="mark__arm" data-cx="8" data-side="1" x2="-6.5" transform="translate(12.98 10.18) rotate(40)"/><line class="mark__mouth" x1="15" y1="21" x2="25" y2="21" transform="translate(20 21) scale(1 1) translate(-20 -21)"/><line class="mark__arm" data-cx="32" data-side="-1" x2="6.5" transform="translate(27.02 10.18) rotate(-40)"/><line class="mark__arm" data-cx="32" data-side="1" x2="-6.5" transform="translate(36.98 10.18) rotate(40)"/></svg></span></h2>
         <div class="about-me__row">
           <!-- a letter lying on the desk: text on ruled paper, signed -->
           <div class="letter-wrap">
@@ -154,18 +191,20 @@
   <!-- Close -->
   <section class="close" id="close" aria-labelledby="closeH">
     <h2 id="closeH" class="visually-hidden">Contact</h2>
-    <div class="contact-actions mono">
-      <!-- the email: click = a small menu with Copy email / Send an email -->
-      <span class="email-menu">
-        <button type="button" id="mailto" class="email-menu__btn" aria-haspopup="menu" aria-expanded="false" aria-controls="emailPop">yeduvakaharshitha@gmail.com</button>
-        <span class="email-menu__pop" id="emailPop" role="menu" hidden>
-          <button type="button" id="copyEmail" role="menuitem">Copy email</button>
-          <a id="mailtoLink" role="menuitem" href="mailto:yeduvakaharshitha@gmail.com">Send an email</a>
+    <!-- One action first: the email, large, with Copy beside it; then the CV. The form comes second. -->
+    <div class="contact-lead">
+      <p class="contact-lead__kicker mono">Write to me</p>
+      <div class="contact-lead__mail">
+        <a class="contact-lead__email" id="mailto" href="mailto:yeduvakaharshitha@gmail.com">yeduvakaharshitha@gmail.com</a>
+        <button type="button" class="contact-lead__copy" id="copyEmail" aria-label="Copy email address">Copy</button>
+      </div>
+      <div class="contact-lead__more">
+        <a class="btn contact-lead__cv" id="resume" href="resume.pdf" download>Download CV</a>
+        <span class="contact-lead__links">
+          <a class="contact-lead__link" id="linkedin" href="https://www.linkedin.com/in/harshithayeduvaka/" target="_blank" rel="noopener">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a>
+          <a class="contact-lead__link" id="github" href="https://github.com/harshithayeduvaka" target="_blank" rel="noopener">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>
         </span>
-      </span>
-      <a id="linkedin" href="https://www.linkedin.com/in/harshithayeduvaka/" target="_blank" rel="noopener">LinkedIn</a>
-      <a id="github" href="https://github.com/harshithayeduvaka" target="_blank" rel="noopener">GitHub</a>
-      <a id="resume" href="resume.pdf" target="_blank" rel="noopener">CV</a>
+      </div>
     </div>
 
     <!-- Contact form. Without JS it posts straight to FormSubmit; with JS app.js sends it via fetch. -->
@@ -189,7 +228,7 @@
       <input type="text" name="_honey" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
       <input type="hidden" name="_subject" value="New message from your portfolio" />
       <input type="hidden" name="_captcha" value="false" />
-      <button class="btn" type="submit">▸ Send it my way</button>
+      <button class="btn" type="submit">Send it my way</button>
       <p class="contact-form__status mono" id="cfStatus" role="status" aria-live="polite"></p>
     </form>
   </section>
@@ -223,6 +262,6 @@
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
 
-<script type="module" src="scripts/app.js?v=20261121b"></script>
+<script type="module" src="scripts/app.js?v=20261224o"></script>
 </body>
 </html>

@@ -64,15 +64,30 @@ export function initMusic({ playlist, gsap, reduced, isMobile, grid }) {
   mini.className = "mini";
   mini.setAttribute("role", "group");
   mini.setAttribute("aria-label", "Music controls");
+  // phones: folded up into one small round button (the cover) that opens the controls, so it
+  // doesn't sit over the page's buttons; on wider screens the cover is just a picture
   mini.innerHTML = `
     <img class="mini__art" src="${tracks[0].cover}" alt="" width="44" height="44" loading="lazy" decoding="async" draggable="false" />
-    <button type="button" data-act="prev" aria-label="Previous song">${ICON.prev}</button>
-    <button type="button" data-act="play" class="mini__play" aria-label="Play">${ICON.play}</button>
-    <button type="button" data-act="next" aria-label="Next song">${ICON.next}</button>
-    <i class="mini__sep" aria-hidden="true"></i>
-    <button type="button" data-act="sound" class="mini__sound" aria-pressed="false" aria-label="Sound off">${ICON.soundOn}</button>`;
+    <button type="button" data-act="fold" class="mini__disc" aria-expanded="false" aria-controls="miniCtrls" aria-label="Music player">
+      <img src="${tracks[0].cover}" alt="" width="44" height="44" loading="lazy" decoding="async" draggable="false" />
+    </button>
+    <span class="mini__ctrls" id="miniCtrls">
+      <button type="button" data-act="prev" aria-label="Previous song">${ICON.prev}</button>
+      <button type="button" data-act="play" class="mini__play" aria-label="Play">${ICON.play}</button>
+      <button type="button" data-act="next" aria-label="Next song">${ICON.next}</button>
+      <i class="mini__sep" aria-hidden="true"></i>
+      <button type="button" data-act="sound" class="mini__sound" aria-pressed="false" aria-label="Sound off">${ICON.soundOn}</button>
+    </span>`;
   document.body.appendChild(mini);
   const miniArt = mini.querySelector(".mini__art");
+  const disc = mini.querySelector(".mini__disc");
+  const fold = (open) => {
+    mini.classList.toggle("is-open", open);
+    disc.setAttribute("aria-expanded", String(open));
+  };
+  // a tap anywhere else (or Esc) folds it up again
+  document.addEventListener("pointerdown", (e) => { if (!mini.contains(e.target)) fold(false); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && mini.classList.contains("is-open")) { fold(false); disc.focus(); } });
 
   // ---------- rendering ---------------------------------------------------------
   function renderTrack() {
@@ -81,6 +96,8 @@ export function initMusic({ playlist, gsap, reduced, isMobile, grid }) {
     elArtist.textContent = t.artist;
     miniArt.src = t.cover;
     miniArt.alt = `${t.title} by ${t.artist}`;
+    disc.querySelector("img").src = t.cover;
+    disc.setAttribute("aria-label", `Music player: ${t.title} by ${t.artist}`);
     dots.forEach((d, i) => d.classList.toggle("is-on", i === idx));
     renderTime();
   }
@@ -98,6 +115,8 @@ export function initMusic({ playlist, gsap, reduced, isMobile, grid }) {
       b.setAttribute("aria-label", playing ? "Pause" : "Play");
     });
     mini.classList.toggle("is-playing", playing);
+    const hp = document.querySelector(".kit__item--headphones"); // the headphones nod while a song plays
+    if (hp) hp.classList.toggle("is-playing", playing);
     card.classList.toggle("is-playing", playing);
   }
 
@@ -168,6 +187,7 @@ export function initMusic({ playlist, gsap, reduced, isMobile, grid }) {
   };
   paintSound();
   const act = (a) => {
+    if (a === "fold") { fold(!mini.classList.contains("is-open")); return; }
     if (a === "sound") {
       setMuted(!isMuted()); paintSound();
       if (isMuted() && (playing || wantPlay)) toggle();

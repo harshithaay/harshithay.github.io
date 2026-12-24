@@ -17,6 +17,8 @@ export const meta = {
     "B2B implementation professional with 2+ years managing onboarding for 65+ enterprise accounts. Cut client churn 15% and reduced onboarding cycles 30% through CRM optimisation and structured account management.",
   title: "Marketing & Growth", // written under her name on the notebook
   tagline: "Helping businesses turn marketing efforts into measurable growth.",
+  // the tag on the desk, one entry per line (her lines, 2026-12-24: "marketing & growth" never split)
+  availability: ["Open to", "marketing & growth roles", "from May 2027"],
   // Contact form. FormSubmit forwards submissions to the email in the URL.
   // The FIRST submission sends an activation email to that inbox: click it once.
   formEndpoint: "https://formsubmit.co/ajax/yeduvakaharshitha@gmail.com",
@@ -41,7 +43,8 @@ export const about = {
 // The open notebook is the centrepiece with her name written across both pages;
 // the other objects sit around it. Order = stacking order (first is at the bottom).
 // desk: starting spot on the desktop layout, in % of the desk (x, y, width) + tilt in degrees.
-// chaos: where the object sits in "chaos mode" (same units). Switched with the icons under the desk.
+// phone: its spot on a phone (up to 640px wide), same units. The phone desk is taller than it is
+// wide, so the notebook can be almost the full width of the screen and her writing stays readable.
 // sound: shutter | click | page | music.
 // note: optional line in your words, shown under the desk on click. Leave "" to show nothing.
 export const kit = [
@@ -52,7 +55,7 @@ export const kit = [
     img: "assets/objects/lamp.avif", w: 418, h: 640, // cut out of her photo
     alt: "Stained-glass table lamp with blue and yellow flowers",
     desk: { x: 67, y: -2, w: 16, r: 0 },
-    chaos: { x: 72, y: 2, w: 11, r: 0 },
+    phone: { x: 68, y: -3, w: 28, r: 0 },
     note: "" },
   { id: "notebook", label: "NOTEBOOK", name: "Plain notebook", sound: "page",
     img: "assets/objects/notebook.avif", w: 960, h: 694, // transparent cut-out (ruled MUJI notebook)
@@ -65,7 +68,7 @@ export const kit = [
         [{ src: "assets/hand-tagline-1.png", w: 1973, h: 203, tilt: 0.7 }, { src: "assets/hand-tagline-2.png", w: 1179, h: 170, tilt: 1 }],
       ] },
     desk: { x: 19, y: 12, w: 58, r: -10 },
-    chaos: { x: 3, y: 53, w: 38, r: 0 },   // chaos mode: pushed to the bottom-left corner
+    phone: { x: 2, y: 20, w: 96, r: -3 },
     note: "" },
   // Her photo as an instax print. Hidden until the camera is clicked; it slides out of
   // the camera and lands here (relative to wherever the camera is).
@@ -73,25 +76,25 @@ export const kit = [
     print: true, img: about.photo.src, w: about.photo.w, h: about.photo.h,
     alt: about.photo.alt,
     desk: { x: 23, y: 57, w: 11, r: -9 },
-    chaos: { x: 61, y: 57, w: 10, r: 13 },
+    phone: { x: 33, y: 73, w: 17, r: -9 },
     note: "" },
   { id: "camera", label: "CAMERA", name: "instax mini Evo", sound: "shutter",
     img: "assets/objects/camera.avif", w: 361, h: 259, // transparent cut-out
     alt: "Brown and silver instant camera",
     desk: { x: 5, y: 67, w: 18, r: 8 },
-    chaos: { x: 5, y: 5, w: 16, r: 0 },
+    phone: { x: 2, y: 79, w: 31, r: 8 },
     note: "" },
   { id: "headphones", label: "HEADPHONES", name: "Over-ears", sound: "music",
     img: "assets/objects/headphones.avif", w: 236, h: 320, // transparent cut-out
     alt: "Black over-ear wireless headphones",
     desk: { x: 6, y: 12, w: 10.5, r: -18 },
-    chaos: { x: 26, y: 3, w: 9, r: 26 },
+    phone: { x: 3, y: 0, w: 17, r: -18 },
     note: "" },
   { id: "pen", label: "PEN", name: "Gel pen", sound: "click",
     img: "assets/objects/pen.avif", w: 86, h: 788, // transparent cut-out of her clear gel pen (with clip); nib out
     alt: "Clear retractable gel pen with black ink",
     desk: { x: 67.1, y: 35.5, w: 1.95, r: 18 }, // on the right page, just past the tagline (same length as before)
-    chaos: { x: 42.5, y: 61, w: 1.95, r: 0 },
+    phone: { x: 88, y: 45, w: 3.2, r: 16 },
     note: "" },
   // A little twin-bell alarm clock where the vinyl card used to sit. Shows the real time in Paris
   // (a live face drawn over the photo's dial, app.js clockFace). Click: a short ring + a shake.
@@ -99,14 +102,14 @@ export const kit = [
     img: "assets/objects/alarm.avif", w: 306, h: 420, // transparent cut-out
     alt: "Black twin-bell alarm clock",
     desk: { x: 84, y: 9, w: 10, r: 8 },
-    chaos: { x: 86, y: 30, w: 9, r: 0 },
+    phone: { x: 26, y: 2, w: 14, r: 8 },
     note: "" },
   // A binder clip, smaller than the alarm. Click: a metal snap.
   { id: "clip", label: "CLIP", name: "Binder clip", sound: "snap",
     img: "assets/objects/clip.avif", w: 153, h: 192, // cut out of a white background
     alt: "Silver binder clip",
     desk: { x: 84, y: 36, w: 5.2, r: -14 },
-    chaos: { x: 46.5, y: 63, w: 4, r: -12 },
+    phone: { x: 47, y: 7, w: 8, r: -14 },
     note: "" },
   // A cappuccino seen from above (latte art from assets/objects/crema.avif, cup drawn in CSS).
   // Click: a 2s slurp (assets/sounds/slurp.mp3 if present) + steam wisps. r = handle direction.
@@ -114,9 +117,130 @@ export const kit = [
     cup: true, img: "assets/objects/crema.avif", w: 360, h: 360,
     alt: "A cappuccino with a rosetta in the foam",
     desk: { x: 77, y: 52, w: 16, r: -20 },
-    chaos: { x: 76, y: 63, w: 15, r: -8 },
+    phone: { x: 72, y: 78, w: 25, r: -20 },
     note: "" },
+  // Removed 2026-12-23 at her request: the folded cafe menu ("today's special" / Le menu), the Paris
+  // postcard and the framed art print (gallery view). Their code is kept, unused: scripts/postcards.js,
+  // scripts/gallery.js, styles/gallery.css, assets/gallery/ and `gallery` below.
 ];
+
+// ------------------------------------------------------------------
+// NOT SHOWN (the framed print was removed from the desk 2026-12-23). Gallery view: one framed print on the desk opens a gallery of paintings, one per case study, in
+// this order (← → to walk between them). The desk print shows the last painting looked at.
+// The painting is 2-3 transparent layers on the same canvas (back to front). `depth` = how far each
+// layer moves with the mouse and the scroll (0 = still, 1 = the most). Layer files are 928x1160:
+// the 800x1000 picture plus 8% bleed on every side, because the layers move.
+// To swap the artwork: replace the files in assets/gallery/<id>/ (SVG, PNG, WebP or AVIF).
+// Label text comes from her case-study copy; no figure here that isn't in her deck or CV.
+// ------------------------------------------------------------------
+export const gallery = {
+  coop: {
+    projectId: "coop", // opens this deck from `projects` (the real 19-slide deck)
+    painting: {
+      title: "View of the Charente from a Loggia",
+      credit: "In the Renaissance manner. Painted in three layers for this site.",
+      alt: "A painting in the Renaissance manner: through a stone arch with a red velvet drape, a valley with a winding river, a walled town with a church tower, cypress trees and the sea at sunset. On the ledge: a basket of fruit, a sealed letter and a small painted fly.",
+      layers: [
+        { src: "assets/gallery/coop/back.svg", depth: 0.15 },
+        { src: "assets/gallery/coop/middle.svg", depth: 0.5 },
+        { src: "assets/gallery/coop/front.svg", depth: 1 },
+      ],
+    },
+    label: {
+      title: "Coop Atlantique",
+      kind: "Strategic diagnosis · Business simulation",
+      maker: "SKEMA case study, team of four",
+      summary: "Benchmarking a 185-store cooperative against Carrefour, Auchan, Casino and Aldi, and narrowing its focus toward core retail.",
+      results: [
+        "Competitive advantage only in niche segments: the cooperative model and local, ethical sourcing are rare and hard to copy.",
+        "Five Forces: rivalry 2.875/3 and buyer power 2/3, both high.",
+      ],
+      linkLabel: "Explore the niche advantage",
+    },
+  },
+  comintelli: {
+    projectId: "comintelli",
+    painting: {
+      title: "The Western Voyage, from a Cartographer’s Window",
+      credit: "In the Renaissance manner. Painted in three layers for this site.",
+      alt: "A painting in the Renaissance manner: through a carved stone window with a blue velvet drape, a galleon under full sail leaves a harbour with a lighthouse, heading west across the open sea. On the sill: a globe, an inkwell with a quill, a rolled chart and a pair of dividers.",
+      layers: [
+        { src: "assets/gallery/comintelli/back.svg", depth: 0.15 },
+        { src: "assets/gallery/comintelli/middle.svg", depth: 0.5 },
+        { src: "assets/gallery/comintelli/front.svg", depth: 1 },
+      ],
+    },
+    label: {
+      title: "Comintelli",
+      kind: "International business development strategy",
+      maker: "SKEMA case study",
+      summary: "A Swedish competitive-intelligence SaaS: SEK 30m ARR, flat for a year, with half its customers in North America and every decision made in Kista.",
+      results: [
+        "A partner-led US entry that avoided a sales hire costing 92% of cash reserves.",
+        "Found the blocker: nobody in America can approve a price or sign a partner, and missing SOC 2 / ISO 27001 stalls US deals.",
+      ],
+      linkLabel: "Open the case study",
+    },
+  },
+  dior: {
+    projectId: "dior",
+    painting: {
+      title: "The Garden of Three Paths",
+      credit: "In the Renaissance manner. Painted in three layers for this site.",
+      alt: "A painting in the Renaissance manner: from a marble terrace hung with a garland of roses and a pale pink drape, three gravel paths cross a formal garden of box hedges, roses and topiary and meet at one domed pavilion. On the balustrade: an urn of roses, a cut rose and a gilt hand mirror.",
+      layers: [
+        { src: "assets/gallery/dior/back.svg", depth: 0.15 },
+        { src: "assets/gallery/dior/middle.svg", depth: 0.5 },
+        { src: "assets/gallery/dior/front.svg", depth: 1 },
+      ],
+    },
+    label: {
+      title: "Dior",
+      kind: "Omnichannel analysis",
+      maker: "SKEMA case study",
+      summary: "Retail, e-commerce and mobile: does Dior see one customer, or three? An audit of cross-platform personalisation and the CRM layer underneath.",
+      results: [
+        "Found 3 critical gaps in Dior’s CRM segmentation, limiting cross-platform personalisation.",
+        "A digital optimisation roadmap, presented to a faculty panel.",
+      ],
+      linkLabel: "Open the case study",
+    },
+  },
+  "eco-packaging": {
+    projectId: "maya",
+    painting: {
+      title: "Still Life with a Parcel",
+      credit: "In the Renaissance manner. Painted in three layers for this site.",
+      alt: "A painting in the Renaissance manner: on a table with a linen cloth, a parcel wrapped in kraft paper and tied with twine and an olive sprig, between a terracotta jar and a simple pale-green glazed vessel, with a halved lemon. Behind, an arched window onto green hills and a shelf of old jugs and bottles.",
+      layers: [
+        { src: "assets/gallery/eco-packaging/back.svg", depth: 0.15 },
+        { src: "assets/gallery/eco-packaging/middle.svg", depth: 0.5 },
+        { src: "assets/gallery/eco-packaging/front.svg", depth: 1 },
+      ],
+    },
+    label: {
+      title: "Eco-Packaging",
+      kind: "Strategic branding · The MAYA principle",
+      maker: "SKEMA case study",
+      summary: "Sustainable packaging that looks too new to trust: how do you make it feel familiar? A comparative analysis of sustainable-packaging positioning and accessibility.",
+      results: [
+        "Found the tension between novelty and familiarity blocking mainstream adoption.",
+        "A MAYA-optimised brand strategy balancing advanced design with market familiarity, for sharper GTM execution and market accessibility.",
+      ],
+      linkLabel: "Open the case study",
+    },
+  },
+};
+
+// Words around the gallery (shared by every painting).
+export const galleryUi = {
+  kicker: "Case study",
+  of: "of", // "Case study · 2 of 4"
+  hint: "Move the mouse or scroll to step inside",
+  hintTouch: "Scroll to step inside",
+  prev: "Previous painting",
+  next: "Next painting",
+};
 
 // The "stack" folder below the notebook: click it and these pop out (all together).
 // To add a tool: put its logo in assets/tools/ and add a line here.
@@ -234,13 +358,23 @@ export const experience = [
   },
 ];
 
-// Case studies. Clicking one opens its deck in a viewer on the same page.
+// Case studies: index cards in a recipe box (scripts/recipe-box.js). Every card uses the same template:
+//   question · role (my role) · what I did (audited → found → recommended, 3 steps;
+//   `stepLabels` renames them) · result (VERIFIED figures only) · frameworks (all shown) · open the deck
+//   (the button reads `cta`, e.g. "Explore the niche advantage"; without one, casesUi.open).
+//   work = its divider tab in the box (type of work). A field left out is simply not shown.
+//   question / role: a plain string, or a list of lines ["line one", "line two"] to choose where each line breaks
+//   (a line too long for a small screen still wraps, at a space). Hyphenated words (e-shop) never split.
+//   Each card has its own link: #case/<slug> (slug, else id), e.g. /#case/coop.
+// To add a case study: copy one { ... } block below and change the text. Nothing else to edit.
+// Clicking "Open the deck" shows the deck in a viewer on the same page.
 // To show your REAL deck instead of the auto-built one:
 //   1. Export the deck as images (Canva/PowerPoint/Keynote/Google Slides: File → Download → PNG or JPG).
 //   2. Put them in assets/decks/<id>/ (e.g. assets/decks/coop/01.jpg, 02.jpg, ...).
 //   3. Add to the project:  slides: ["assets/decks/coop/01.jpg", "assets/decks/coop/02.jpg"],
 // Without `slides`, the deck is built from context / audited / found / recommended / impact.
 // To add a new case study, copy one { ... } block and change the text.
+// The order below is the order in the box (hers, 2026-12-24).
 export const projects = [
   {
     id: "comintelli",
@@ -248,19 +382,75 @@ export const projects = [
     slides: Array.from({ length: 24 }, (_, i) => `assets/decks/comintelli/${String(i + 1).padStart(2, "0")}.jpg`),
     client: "Comintelli",
     tag: "SKEMA case study", // shown under the name, so nobody thinks she worked for the brand
-    // the question, one line under the cover (from her deck's cover slide)
-    question: "Half its customers are in America. Every decision is made in Kista.",
-    stack: ["Value chain", "Porter’s Diamond", "CAGE distance"], // Case Studies card: "The Stack" (from this project's own text)
+    // the question, one line under the cover (from her deck’s cover slide)
+    question: ["Half its customers are in America.", "Every decision is made in Kista."],
+    work: "Strategy",
+    role: "Business Strategy Consultant.", // her words, 2026-12-23
+    cta: "Follow the American leap", // the card’s button (her words, 2026-12-24); without one: casesUi.open
+    frameworks: ["Ecosystem Strategy (Jacobides)", "Value Net", "CAGE Distance Framework", "Porter’s Diamond", "FSA–CSA Matrix",
+      "OLI Paradigm (Dunning)", "Market Entry Modes", "Uppsala Internationalisation Model", "Hofstede’s Cultural Dimensions"], // her list, 2026-12-24
+    // result: her CV (2026-11-19) + deck slides 11, 12, 16
+    result: "A partner-led US entry that avoided a sales hire costing 92% of cash reserves.",
     kind: "International Business Development Strategy",
     when: "", // no date shown
     score: "12 mo",
     scoreLabel: "US ENTRY ROADMAP",
     context: "Swedish competitive-intelligence SaaS: SEK 30m ARR, flat for a year, with half its customers in North America and every decision made in Kista.",
-    audited: "Value chain, Porter's Diamond, CAGE distance, decision rights and the Sweden–US culture gap.",
-    found: "A method rivals can't copy, run entirely from one office: nobody in America can approve a price or sign a partner, and missing SOC 2 / ISO 27001 stalls US deals.",
+    audited: "Value chain, Porter’s Diamond, CAGE distance, decision rights and the Sweden–US culture gap.",
+    found: "A method rivals can’t copy, run entirely from one office: nobody in America can approve a price or sign a partner, and missing SOC 2 / ISO 27001 stalls US deals.",
     recommended: "Keep the method in Kista, let certified partners sell and serve, and give a Head of the Americas written decision rights.",
     // her CV (2026-11-19) + deck slides 11, 12, 16: a partner-led plan instead of a sales hire costing 92% of cash
     impact: "A partner-led US entry that avoided a sales hire costing 92% of cash reserves.",
+  },
+  // Added 2026-12-24 from her deck, replaced the same day by her updated one, "espresso yourself (4).pdf" (14 slides;
+  // new cover line, Kitsuné's "never heard of it" now 30%, slide subtitles, slide 7's gluten-free line). Shown as
+  // "AI Brand Perception" everywhere (box, card, deck viewer): her title. Every line below is from the slides. Not in
+  // the deck, so not shown yet: her role and a school/course tag.
+  {
+    id: "ai-brand-perception",
+    // her deck (PDF exported to images, assets/decks/ai-brand-perception/01..14.jpg)
+    slides: Array.from({ length: 14 }, (_, i) => `assets/decks/ai-brand-perception/${String(i + 1).padStart(2, "0")}.jpg`),
+    client: "AI Brand Perception", // her title (2026-12-24); the deck itself is called "espresso yourself?"
+    cta: "Spot the perception gap", // her words, 2026-12-24
+    // her cover, slide 1 (updated deck: "Six brands, six identities, does AI really know your café?")
+    question: ["Six brands, six identities:", "does AI really know your café?"],
+    work: "Marketing",
+    frameworks: ["Positioning map", "Consumer decision journey", "Primary research", "GEO (AI visibility)", "Co-branding",
+      "Brand storytelling"], // her list, 2026-12-24
+    // slide 13 ("Looking right ≠ being right: convincing visuals and confident answers sometimes concealed inaccurate
+    // information and missed brand details")
+    result: "Looking right isn’t being right: confident AI answers and convincing visuals sometimes hid errors and missed brand details.",
+    kind: "Paris Coffee Market", // slide 3’s title
+    when: "", // no date shown
+    context: "Six Paris coffee brands (GoodNews, Cuvée Noire, WHITE Coffee, Noir, Café Kitsuné, Bacha Coffee): what customers say about them, and what AI tools say and show.",
+    audited: "The six brands by price and experience (a positioning map), what people told us at each step of the decision journey, and what ChatGPT, Gemini, Claude and Copilot recommend and picture.", // slides 4, 5, 6–8, 12
+    found: "AI missed what sets most of them apart: no tool recommended Cuvée Noire for specialty coffee, Noir made no top 5, GoodNews’ gluten-free never came up, and AI images invented store layouts. Café Kitsuné was the exception.", // slides 6, 7, 8
+    recommended: "GEO for the cafés AI overlooks (call it specialty everywhere, get reviews about taste, tag the website as a café), and AI-made concepts: campaigns for Cuvée Noire and Bacha, a Café Noir\u00a0×\u00a0Lalique gift set, Café Kitsuné playlists on QR cup sleeves.", // slides 6, 9, 10, 11
+  },
+  // Added 2026-12-24 from her PDF deck (Marketing, as she asked); the deck was replaced the same day by her updated
+  // file ("Copy of FIA WEC - GroupA-Team 3 - global merchandising partner.pdf"). Every line below is from the slides
+  // (the slide numbers in the notes are the updated deck’s). Not in the deck, so not shown yet: her role and a
+  // school/course tag.
+  {
+    id: "fia-wec",
+    // her updated deck (PDF exported to images, assets/decks/fia-wec/01.jpg onwards; length = its number of pages)
+    slides: Array.from({ length: 15 }, (_, i) => `assets/decks/fia-wec/${String(i + 1).padStart(2, "0")}.jpg`),
+    client: "FIA WEC",
+    cta: "Take the merch beyond the track", // her words, 2026-12-24
+    // slides 1 + 3 ("Selecting the best global merchandising partner"; "€1M royalties a year", "no website/e-shop")
+    question: ["€1M a year in royalties and no e-shop:", "which partner should sell WEC’s merchandise worldwide?"], // her line break
+    work: "Marketing",
+    frameworks: ["TOWS matrix", "Buyclass (B2B buying)", "Benchmarking", "Segmentation and targeting (from STP)", "Weighted scoring model",
+      "Revenue model & scenarios"], // her list, 2026-12-24
+    // slides 2, 8, 9. (Her forecasts disagree between slides, so none is quoted here: 2029 net €3.27M on
+    // slides 2 + 15 but €2.84M on slide 10's chart; 2029 online share 33% on slide 2 but 24% on slide 10.)
+    result: "Recommended stichd (77/100, ahead of Fanatics at 74) as preferred bidder, on a revenue share with a €1.0M minimum guarantee.",
+    kind: "Global Merchandising Partner Selection",
+    when: "", // no date shown
+    context: "FIA World Endurance Championship merchandising: €1M royalties a year, no e-shop (every sale made at the circuit), and two races with no merchandise because of transport delays.",
+    audited: "F1 and MotoGP as benchmarks, three bidders (stichd, Fanatics, Legends) scored on the same basket, and who buys: manufacturer-first fans.", // slides 4, 7, 8, 5
+    found: "A strong brand with a weak sales channel: €1M royalties a year, no e-shop, and two races with no merchandise because of transport delays.", // slide 3
+    recommended: "Appoint stichd on a revenue share (15% in 2027, rising to 18–20%), launch the e-shop in April 2027, and have regional stock ready 3 days before each race.", // slides 9, 5/6, 15
   },
   {
     id: "dior",
@@ -268,13 +458,17 @@ export const projects = [
     slides: Array.from({ length: 16 }, (_, i) => `assets/decks/dior/${String(i + 1).padStart(2, "0")}.jpg`),
     client: "Dior",
     tag: "SKEMA case study",
-    question: "Retail, e-commerce and mobile: does Dior see one customer, or three?",
-    stack: ["CRM segmentation", "Omnichannel audit (retail, e-commerce, mobile)"], // Case Studies card: "The Stack" (from this project's own text)
+    question: ["Retail, e-commerce and mobile:", "does Dior see one customer, or three?"], // her line break
+    work: "Marketing",
+    role: "Omnichannel Analyst.", // her words, 2026-12-23
+    cta: "Trace the friction points", // her words, 2026-12-24
+    frameworks: ["CRM segmentation", "Omnichannel audit (retail, e-commerce, mobile)"],
+    result: "Found 3 critical gaps in Dior’s CRM segmentation.", // her CV: "Identified 3 critical gaps in CRM segmentation"
     kind: "Omnichannel Analysis",
     when: "", // no date shown
     score: "15%",
     scoreLabel: "PROJECTED B2C LIFT",
-    context: "SKEMA capstone auditing Dior's retail, e-commerce and mobile ecosystems.",
+    context: "SKEMA capstone auditing Dior’s retail, e-commerce and mobile ecosystems.",
     audited: "Cross-platform personalisation across three channels and the CRM layer underneath.",
     found: "3 critical gaps in CRM segmentation limiting cross-platform personalisation.",
     recommended: "A digital optimisation roadmap, presented to a faculty panel.",
@@ -284,45 +478,53 @@ export const projects = [
     id: "coop",
     client: "Coop Atlantique",
     tag: "SKEMA case study",
-    question: "185 stores, revenue stalled near €1.04B: is the cooperative model still an advantage?",
-    stack: ["Porter’s Five Forces", "VRIN", "ROS / ROA / asset turnover", "SEO/SEM"], // Case Studies card: "The Stack" (from this project's own text)
+    question: ["185 stores, revenue stalled near €1.04B:", "is the cooperative model still an advantage?"], // her line break
+    work: "Strategy",
+    frameworks: ["Porter’s Five Forces", "VRIN", "ROS / ROA / asset turnover"],
+    cta: "Explore the niche advantage", // her words, 2026-12-24
+    // her wording and her lines (2026-12-24)
+    role: ["One of four consultants.", "Mine: resources & capabilities,", "the VRIN analysis, the verdict on", "whether Coop Atlantique has a", "competitive advantage."],
+    // the finding her own deck lands on (the 10% `impact` line below is not shown on the card)
+    result: "Competitive advantage only in niche segments: the cooperative model and local, ethical sourcing are rare and hard to copy.",
     kind: "Business Simulation",
     when: "", // no date shown
     score: "10%",
     scoreLabel: "DECISION-MAKING EFFICIENCY",
-    context: "Four-person consultancy report on Coop Atlantique, a cooperative retailer with 185 stores across western France, for SKEMA's business simulation.",
+    context: "Four-person consultancy report on Coop Atlantique, a cooperative retailer with 185 stores across western France, for SKEMA’s business simulation.",
     mine: "Resources & capabilities, the VRIN analysis, and the verdict on whether Coop Atlantique has a competitive advantage.",
-    audited: "Porter's Five Forces (rivalry 2.875/3 and buyer power 2/3, both high), VRIN, and ROS/ROA/asset turnover against Carrefour, Auchan, Casino and Aldi.",
+    audited: "Porter’s Five Forces (rivalry 2.875/3 and buyer power 2/3, both high), VRIN, and ROS/ROA/asset turnover against Carrefour, Auchan, Casino and Aldi.",
     found: "A real but narrow advantage: the cooperative model and local, ethical sourcing are rare and hard to copy, but only for a niche segment. ROA sat at 0% in 2023 and revenue stalled around €1.04B.",
     recommended: "Refocus on related diversification: an organic/local private label, click-and-collect and e-commerce, niche formats (zero-waste stores, a discount banner), and an SEO/SEM keyword strategy.",
     impact: "Improved cross-functional decision-making efficiency 10%.",
     // the real deck (PDF exported to images, assets/decks/coop/01..19.jpg)
     slides: Array.from({ length: 19 }, (_, i) => `assets/decks/coop/${String(i + 1).padStart(2, "0")}.jpg`),
   },
-  {
-    id: "maya",
-    // the real deck (PDF exported to images, assets/decks/maya/01..10.jpg)
-    slides: Array.from({ length: 10 }, (_, i) => `assets/decks/maya/${String(i + 1).padStart(2, "0")}.jpg`),
-    client: "Eco-Packaging",
-    tag: "SKEMA case study",
-    question: "Sustainable packaging that looks too new to trust: how do you make it feel familiar?",
-    stack: ["MAYA principle", "Comparative positioning analysis"], // Case Studies card: "The Stack" (from this project's own text)
-    kind: "Strategic Branding",
-    when: "", // no date shown
-    score: "GTM",
-    scoreLabel: "GO-TO-MARKET STRATEGY",
-    context: "Brand strategy for sustainable packaging using the MAYA principle.",
-    audited: "Comparative analysis of sustainable-packaging positioning and accessibility.",
-    found: "A tension between novelty and familiarity blocking mainstream adoption.",
-    recommended: "MAYA-optimised brand strategy balancing advanced design with market familiarity.",
-    impact: "Sharpened GTM execution and market accessibility.",
-  },
+  // ohmyATS and Keka were removed from the case files on 2026-12-24 at her request: they’re her jobs, already in
+  // The Story So Far (experience[] above), with no deck of their own, so they read as duplicates here.
+  // Eco-Packaging (id maya, deck assets/decks/maya/) and Samsung (assets/decks/samsung/) were removed the same day,
+  // also at her request ("ill add smth else"); their blocks are kept outside the site, their deck images stay on disk.
 ];
 
+// Words used around the case-study cards (scripts/recipe-box.js)
+export const casesUi = {
+  filterLabel: "Show case studies by type of work",
+  all: "All",
+  listLabel: "Case studies",
+  role: "My role",
+  did: "What I did",
+  steps: ["Looked at", "Found", "Proposed"],
+  result: "Result",
+  frameworks: "Frameworks",
+  open: "Open the deck", // a card's button when it has no `cta` of its own (no slide count: just the button)
+  copy: "Copy link",
+  copied: "Link copied",
+  copyFail: "The link is in the address bar",
+};
 
 
-// The slow ribbon under the "Off the Menu" heading. Reading + music are hers; the other lines come
-// from her own About text, bookshelf and footer. Add, remove or reorder freely.
+
+// NOT SHOWN: this fed the scrolling ticker under "Off the Menu", removed at her request (2026-12-23).
+// Kept only so the lines aren't lost; nothing imports it.
 export const marquee = [
   { label: "Currently Reading", value: "How to Win Friends & Influence People" },
   { label: "On Repeat", value: "Taylor Swift" },
@@ -333,27 +535,67 @@ export const marquee = [
 
 // "On My Shelf" (scripts/bookshelf.js), inside the "Off the Menu" section.
 // shelf: "read" | "tbr". Order here = order on the shelf (left to right).
-// spineColor / textColor: the spine. spineAuthor (optional): shorter author line for the spine. height: 0.85–1 of the shelf height. thickness: spine width (px on desktop).
+// spineColor / textColor: the spine. spineAuthor (optional): shorter author line for the spine. spineTitle (optional): the
+// title as printed on the real spine (e.g. "buy·ology"); `title` stays the name screen readers hear. height: 0.85–1 of the shelf height.
+// pages: her page count; the spine's width comes from it (spineWidth() in bookshelf.js: pages × 0.085 px, 22–56 px).
+// thickness (optional): a fixed spine width in px instead, for a book whose photo shouldn't be widened.
 // cover: assets/covers/<slug>.jpg (add/replace the file to change it). If a file is missing, the site tries
 // Open Library (by `isbn` if you add one, e.g. isbn: "9781234567890", else by title + author), then
 // shows a plain typographic cover in the spine colour.
+// Each cover file's width ÷ height (measured from assets/covers/), so a book pulled off the shelf has
+// the right shape before its cover has loaded: covers load only when a book is clicked. A new book
+// without an entry starts at 0.66 and takes its real shape once its cover arrives.
+const coverRatio = {
+  "a-good-girls-guide-to-murder": 0.656, "as-good-as-dead": 0.654, "good-girl-bad-blood": 0.661, "how-brands-grow": 0.667,
+  "it-ends-with-us": 0.656, "life-is-what-you-make-it": 0.647, "marketing-management": 0.799, "never-lie": 0.626,
+  "one-indian-girl": 0.654, "thats-not-my-name": 0.667, "the-art-of-enduring": 0.622, "the-courage-to-be-disliked": 0.652,
+  "the-da-vinci-code": 0.59, "the-fault-in-our-stars": 0.68, "the-housemaid": 0.75, "the-housemaids-secret": 0.651,
+  "the-mountain-is-you": 0.666, "verity": 0.634, "buyology": 0.649,
+};
+// Spines photographed from her own copies (2026-12-23), straightened and cropped to the spine only:
+// assets/spines/<slug>.jpg. A book listed here shows its photo on the shelf; the others keep the drawn
+// spine (spineColor / textColor). For a photo spine, spineColor = the photo's main colour (shown while it
+// loads). Each photo keeps the spine's own printed proportions, so its text is never stretched or squashed; to
+// reach the width from `pages`, the spine's background is extended at the sides (or, for a book thinner than its
+// art, at the top and bottom). If a page count or height changes, re-make that file the same way.
+// Still drawn: The Fault in Our Stars (no photo yet), Life Is What You Make It (title cut off in the photo),
+// The Mountain Is You (photo too small and angled), The Art of Enduring (photo to come).
+// Marketing Management's spine is her flat image of the 17th edition's spine (not a photo of a shelf).
+const spinePhotos = new Set([
+  "verity", "the-housemaid", "a-good-girls-guide-to-murder", "it-ends-with-us", "one-indian-girl", "the-housemaids-secret",
+  "never-lie", "how-brands-grow", "thats-not-my-name", "good-girl-bad-blood", "as-good-as-dead", "the-da-vinci-code",
+  "the-courage-to-be-disliked", "marketing-management", "buyology",
+]);
 export const books = [
-  { slug: "verity", title: "Verity", author: "Colleen Hoover", shelf: "read", spineColor: "#1E3A35", textColor: "#E8D88A", height: 0.95, thickness: 44 },
-  { slug: "the-housemaid", title: "The Housemaid", author: "Freida McFadden", shelf: "read", spineColor: "#1F4DB0", textColor: "#F6E04B", height: 0.97, thickness: 46 },
-  { slug: "a-good-girls-guide-to-murder", title: "A Good Girl’s Guide to Murder", author: "Holly Jackson", shelf: "read", spineColor: "#F2EFE8", textColor: "#1D1B1A", height: 0.92, thickness: 52 },
-  { slug: "the-fault-in-our-stars", title: "The Fault in Our Stars", author: "John Green", shelf: "read", spineColor: "#59ABE3", textColor: "#141414", height: 0.88, thickness: 42 },
-  { slug: "it-ends-with-us", title: "It Ends with Us", author: "Colleen Hoover", shelf: "read", spineColor: "#EBD8C3", textColor: "#A1236E", height: 1, thickness: 48 },
-  { slug: "one-indian-girl", title: "One Indian Girl", author: "Chetan Bhagat", shelf: "read", spineColor: "#C9301F", textColor: "#FFF1D2", height: 0.9, thickness: 44 },
-  { slug: "life-is-what-you-make-it", title: "Life Is What You Make It", author: "Preeti Shenoy", shelf: "read", spineColor: "#E38B1F", textColor: "#3A1C08", height: 0.86, thickness: 40 },
-  { slug: "the-housemaids-secret", title: "The Housemaid’s Secret", author: "Freida McFadden", shelf: "read", spineColor: "#C0281C", textColor: "#F7D94A", height: 0.96, thickness: 46 },
-  { slug: "never-lie", title: "Never Lie", author: "Freida McFadden", shelf: "read", spineColor: "#ECEAE5", textColor: "#B3141A", height: 0.95, thickness: 44 },
-  { slug: "how-brands-grow", title: "How Brands Grow", author: "Byron Sharp", shelf: "tbr", spineColor: "#A1122A", textColor: "#FFFFFF", height: 1, thickness: 52 },
-  { slug: "thats-not-my-name", title: "That’s Not My Name", author: "Megan Lally", shelf: "tbr", spineColor: "#1C2A25", textColor: "#FF6B3D", height: 0.93, thickness: 44 },
-  { slug: "good-girl-bad-blood", title: "Good Girl, Bad Blood", author: "Holly Jackson", shelf: "tbr", spineColor: "#B3222D", textColor: "#FFFFFF", height: 0.96, thickness: 48 },
-  { slug: "as-good-as-dead", title: "As Good as Dead", author: "Holly Jackson", shelf: "tbr", spineColor: "#1C1D21", textColor: "#8FD1E8", height: 0.97, thickness: 50 },
-  { slug: "the-da-vinci-code", title: "The Da Vinci Code", author: "Dan Brown", shelf: "tbr", spineColor: "#D99A4E", textColor: "#2A1A10", height: 0.9, thickness: 46 },
-  { slug: "the-courage-to-be-disliked", title: "The Courage to Be Disliked", author: "Ichiro Kishimi & Fumitake Koga", spineAuthor: "Kishimi & Koga", shelf: "tbr", spineColor: "#F4F1EC", textColor: "#B3161B", height: 0.94, thickness: 56, isbn: "1760630721" },
-  { slug: "the-mountain-is-you", title: "The Mountain Is You", author: "Brianna Wiest", shelf: "tbr", spineColor: "#141414", textColor: "#E9E4DA", height: 0.88, thickness: 38, isbn: "9355434146" },
-  { slug: "the-art-of-enduring", title: "The Art of Enduring", author: "Saurabh Mukherjea & Salil Desai", spineAuthor: "Mukherjea & Desai", shelf: "tbr", spineColor: "#FFFFFF", textColor: "#06A350", height: 0.9, thickness: 50, isbn: "9377300703" },
-  { slug: "marketing-management", title: "Marketing Management", author: "Philip Kotler, Kevin Lane Keller & Alexander Chernev", spineAuthor: "Kotler · Keller · Chernev", shelf: "tbr", spineColor: "#14263F", textColor: "#B8DC6A", height: 1, thickness: 62 },
-].map((b) => ({ cover: `assets/covers/${b.slug}.jpg?v=20261120`, ...b })); // bump ?v when a cover file is replaced
+  { slug: "verity", title: "Verity", author: "Colleen Hoover", shelf: "read", spineColor: "#101117", textColor: "#E8D88A", height: 0.95, pages: 324 },
+  { slug: "the-housemaid", title: "The Housemaid", author: "Freida McFadden", shelf: "read", spineColor: "#35486F", textColor: "#F6E04B", height: 0.97, pages: 338 },
+  { slug: "a-good-girls-guide-to-murder", title: "A Good Girl’s Guide to Murder", author: "Holly Jackson", shelf: "read", spineColor: "#DA1B1A", textColor: "#1D1B1A", height: 0.92, pages: 424 },
+  { slug: "the-fault-in-our-stars", title: "The Fault in Our Stars", author: "John Green", shelf: "read", spineColor: "#59ABE3", textColor: "#141414", height: 0.88, pages: 318 },
+  // only the sharp part of her photo (she asked): its own width, not widened to its 444 pages
+  { slug: "it-ends-with-us", title: "It Ends with Us", author: "Colleen Hoover", shelf: "read", spineColor: "#910A13", textColor: "#FFFFFF", height: 1, pages: 444, thickness: 27 },
+  // her photo of this spine was motion-blurred, so it is drawn instead: her copy's layout, lettering after a clear photo of the same edition
+  { slug: "one-indian-girl", title: "One Indian Girl", author: "Chetan Bhagat", shelf: "read", spineColor: "#F4DC26", textColor: "#1D1B1A", height: 0.9, pages: 280 },
+  { slug: "life-is-what-you-make-it", title: "Life Is What You Make It", author: "Preeti Shenoy", shelf: "read", spineColor: "#E38B1F", textColor: "#3A1C08", height: 0.86, pages: 211 },
+  { slug: "the-housemaids-secret", title: "The Housemaid’s Secret", author: "Freida McFadden", shelf: "read", spineColor: "#C31F08", textColor: "#F7D94A", height: 0.96, pages: 311 },
+  { slug: "never-lie", title: "Never Lie", author: "Freida McFadden", shelf: "read", spineColor: "#5C534A", textColor: "#FFFFFF", height: 0.95, pages: 286 },
+  // her copy measures 16 x 2 x 24 cm (she gave the size): 2 cm on a 24 cm book = 21 px on its 250 px spine; cover 16:24 (coverRatio)
+  { slug: "how-brands-grow", title: "How Brands Grow", author: "Byron Sharp", shelf: "tbr", spineColor: "#92081D", textColor: "#FFFFFF", height: 1, pages: 228, thickness: 21 },
+  { slug: "thats-not-my-name", title: "That’s Not My Name", author: "Megan Lally", shelf: "tbr", spineColor: "#5A393A", textColor: "#FF6B3D", height: 0.93, pages: 296 },
+  { slug: "good-girl-bad-blood", title: "Good Girl, Bad Blood", author: "Holly Jackson", shelf: "tbr", spineColor: "#EEEEEE", textColor: "#1D1B1A", height: 0.96, pages: 415 },
+  // only the sharp part of her photo (she asked): its own width, not widened to its 576 pages
+  { slug: "as-good-as-dead", title: "As Good as Dead", author: "Holly Jackson", shelf: "tbr", spineColor: "#D8D2D6", textColor: "#1D1B1A", height: 0.97, pages: 576, thickness: 30 },
+  { slug: "the-da-vinci-code", title: "The Da Vinci Code", author: "Dan Brown", shelf: "tbr", spineColor: "#D8B67C", textColor: "#2A1A10", height: 0.9, pages: 590 },
+  { slug: "the-courage-to-be-disliked", title: "The Courage to Be Disliked", author: "Ichiro Kishimi & Fumitake Koga", spineAuthor: "Kishimi & Koga", shelf: "tbr", spineColor: "#E6D1D0", textColor: "#B3161B", height: 0.94, pages: 288, isbn: "1760630721" },
+  { slug: "the-mountain-is-you", title: "The Mountain Is You", author: "Brianna Wiest", shelf: "tbr", spineColor: "#141414", textColor: "#E9E4DA", height: 0.88, pages: 248, isbn: "9355434146" },
+  { slug: "the-art-of-enduring", title: "The Art of Enduring", author: "Saurabh Mukherjea & Salil Desai", spineAuthor: "Mukherjea & Desai", shelf: "tbr", spineColor: "#FFFFFF", textColor: "#06A350", height: 0.9, pages: 352, isbn: "9377300703" },
+  // her copy: the 17th edition, Pearson India (2025); 672 pages per its Flipkart listing (ISBN 9789367138199)
+  { slug: "marketing-management", title: "Marketing Management", author: "Philip Kotler, Kevin Lane Keller, Alexander Chernev, Jagdish N. Sheth & G. Shainesh", spineAuthor: "Kotler · Keller · Chernev · Sheth · Shainesh", shelf: "tbr", spineColor: "#FFFFFF", textColor: "#B3262E", height: 1, pages: 672, coverV: "20261223" },
+  // spine re-made straight (2026-12-24, she said it looked folded): turned upright by the spine's own edges, cut inside
+  // the hinge (the old cut kept a strip of the front cover = the "fold"), lettering centred, light evened out
+  { slug: "buyology", title: "Buyology", author: "Martin Lindstrom", spineTitle: "buy·ology", shelf: "tbr", spineColor: "#FACC57", textColor: "#231F20", height: 0.93, pages: 256, spineV: "20261224b" },
+].map((b) => ({
+  // a replaced cover gets its own coverV, so only that file is fetched again
+  cover: `assets/covers/${b.slug}.jpg?v=${b.coverV || "20261120"}`, ratio: coverRatio[b.slug],
+  spine: spinePhotos.has(b.slug) ? `assets/spines/${b.slug}.jpg?v=${b.spineV || "20261223g"}` : null, // a re-made spine gets its own spineV
+  ...b,
+}));

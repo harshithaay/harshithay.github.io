@@ -1,12 +1,13 @@
 // app.js — motion orchestration, desk interactions, section rendering.
 import { play, playFile } from "./sound.js?v=20261121b";
-import { initMusic } from "./music.js?v=20261121b";
-import { initBookshelf } from "./bookshelf.js?v=20261121b";
+import { initMusic } from "./music.js?v=20261224c";
+import { initBookshelf } from "./bookshelf.js?v=20261224f";
 import { doodles } from "./doodles.js?v=20261121b";
 import { initCup } from "./cup.js?v=20261121b";
 import {
-  meta, about, kit, tools, experience, projects, playlist, books, marquee,
-} from "./content.js?v=20261121b";
+  meta, about, kit, tools, experience, projects, casesUi, playlist, books,
+} from "./content.js?v=20261224o";
+import { initRecipeBox } from "./recipe-box.js?v=20261224i";
 
 const { gsap, ScrollTrigger, Lenis } = window;
 gsap.registerPlugin(ScrollTrigger);
@@ -21,6 +22,9 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 // bump with the ?v= in index.html whenever an image in assets/ is replaced, so browsers refetch it
 const ASSET_V = "20261121b";
+let openDeckById = () => {};
+// a dialog closing restarts smooth scrolling only if no other dialog is still open (they can stack)
+const anyDialogOpen = () => !!document.querySelector("dialog[open]");
 
 // ------------------------------------------------------------------
 // Paris time + theme (light = Iced Latte / dark = Espresso). The lamp on the desk switches it; with no saved choice it follows the time of day in Paris (evening = lamp on).
@@ -44,6 +48,25 @@ function setTheme(t, save) {
   if (root.dataset.theme === t) { themeListeners.forEach((f) => f(t)); return; }
   const go = () => { root.dataset.theme = t; themeListeners.forEach((f) => f(t)); };
   if (!reduced && document.startViewTransition) document.startViewTransition(go); else go();
+}
+
+// How much to read: "deep" (the whole site, the default) or "quick" (every section cut to its
+// essentials: the three roles at a glance, each case card's question, role, result and deck,
+// the letter's first paragraph). Chosen with the two buttons under the desk; remembered.
+// root.dataset.read drives the CSS; sections that build things (the notebook pin) listen.
+const readListeners = new Set();
+let readMode = "deep";
+try { if (localStorage.getItem("hy-read") === "quick") readMode = "quick"; } catch {}
+root.dataset.read = readMode;
+const onReadChange = (fn) => { readListeners.add(fn); fn(readMode); };
+function setRead(next) {
+  next = next === "quick" ? "quick" : "deep";
+  if (next === readMode) return;
+  readMode = next;
+  root.dataset.read = next;
+  try { localStorage.setItem("hy-read", next); } catch {}
+  readListeners.forEach((fn) => fn(next));
+  ScrollTrigger.refresh(); // the page got shorter or longer
 }
 
 // ------------------------------------------------------------------
@@ -112,17 +135,23 @@ function hero() {
 function passKit() {
   const grid = $("#kitGrid");
   const note = $("#kitNote");
-  const desk = true; // the same desk scene on every screen size
+  const tagText = $(".kit__tag-text"); // availability, on the paper tag (content.js meta.availability: one entry per line)
+  if (tagText && meta.availability) {
+    tagText.replaceChildren(...[].concat(meta.availability).flatMap((line, i) => {
+      const s = document.createElement("span"); s.className = "kit__tag-line"; s.textContent = line;
+      return i ? [" ", s] : [s];   // spaces between the lines, so it still reads (and copies) as one sentence
+    }));
+  }
+  const desk = true; // every screen size has a desk (phones: a taller one, see `phone` in content.js)
   let top = 10;           // z-index counter: last touched object comes to the front
-  let mode = "notebook";                        // "notebook" | "chaos"
-  const place = (k) => (mode === "chaos" && k.chaos) || k.desk; // where an object sits in this mode
+  // where an object sits: its desk spot, or on a narrow phone its phone spot (a taller desk,
+  // with the notebook nearly full width so the writing can be read)
+  const narrow = matchMedia("(max-width: 640px)");
+  const place = (k) => (narrow.matches && k.phone) || k.desk;
 
-  // --- music: her Spotify playlist (pop-out card + fixed mini player) -------
+  // --- music: her Spotify playlist (a card that pops out of the headphones) -------
   let music = { toggleCard() {}, closeCard() {} };
   try { music = initMusic({ playlist, gsap, reduced, isMobile, grid }); } catch (e) { console.error("[music]", e); }
-
-  // --- sound toggle --------------------------------------------------
-  // (sound on/off now lives in the fixed mini player, scripts/music.js)
 
   // Lamp = the dark-mode switch. Lit whenever the theme is Espresso (CSS: the shade glows and a
   // warm pool of light (.lamp-glow, inside the lamp, so it follows drags) spreads over the desk).
@@ -139,7 +168,6 @@ function passKit() {
     b.className = `kit__item kit__item--${k.id}`;
     b.type = "button";
     b.setAttribute("aria-pressed", "false");
-    b.setAttribute("aria-label", `${k.label.toLowerCase()}: ${k.alt}. Plays a sound.`);
     if (k.print) {
       // instax print: white frame, photo window, thicker bottom edge.
       // Hidden until the camera is clicked.
@@ -156,10 +184,12 @@ function passKit() {
         <span class="cup__steam"><i></i><i></i><i></i></span>
       </span>`;
     } else {
+      b.setAttribute("aria-label", `${k.label.toLowerCase()}: ${k.alt}. Plays a sound.`);
       b.innerHTML = `
       <span class="kit__img"><img src="${k.img}?v=${ASSET_V}" alt="" width="${k.w}" height="${k.h}" loading="eager" decoding="async"${k.ink ? ' fetchpriority="high"' : ""} draggable="false" />${
         k.ink ? `<span class="kit__ink" aria-hidden="true"><span class="kit__sign"><img src="assets/signature.png?v=${ASSET_V}" alt="" width="959" height="131" draggable="false" /></span>${
-          k.ink.lines.map((l, j) => `<span class="kit__type">${handImgs(k.ink.hand?.[j]) || l}</span>`).join("")}</span>` : ""
+          k.ink.lines.map((l, j) => `<span class="kit__type">${handImgs(k.ink.hand?.[j]) || l}</span>`).join("")
+        }</span>` : ""
       }</span>`;
     }
     if (k.id === "camera") b.setAttribute("aria-label", "Camera: take a photo");
@@ -194,11 +224,8 @@ function passKit() {
     }
     if (k.id === "alarm") clockFace(b);
     if (k.sound === "music") { b.setAttribute("aria-label", "Headphones: open my playlist"); b.setAttribute("aria-expanded", "false"); }
-    b.style.setProperty("--r", `${k.desk.r}deg`);
     if (desk) {
-      b.style.left = k.desk.x + "%";
-      b.style.top = k.desk.y + "%";
-      b.style.width = k.desk.w + "%";
+      setSpot(b, place(k));
       b.style.zIndex = k.id === "pen" ? 55 : i + 1; // the pen always lies on top of everything
     }
 
@@ -492,46 +519,40 @@ function passKit() {
     s.classList.remove("is-on"); void s.offsetWidth; s.classList.add("is-on");
   }
 
-  // --- desk modes: "notebook" (tidy, name written in the notebook) and "chaos"
-  //     (objects scattered and tilted; name, title and tagline spill onto the desk).
-  //     Any drag offsets are cleared so everything lands in its spot for the mode.
-  const chaosInk = $("#chaosInk");
-  const nbInk = $(".kit__ink");
-  if (chaosInk) {
-    const inkData = kit.find((k) => k.ink).ink;
-    const [title, tagline] = inkData.lines.map((l, j) => handImgs(inkData.hand?.[j]) || l);
-    chaosInk.innerHTML = `
-      <span class="chaos-ink__name"><img src="assets/signature.png?v=${ASSET_V}" alt="" width="959" height="131" draggable="false" /></span>
-      <span class="chaos-ink__title">${title}</span>
-      <span class="chaos-ink__tag">${tagline}</span>`;
-  }
-  const modeBtns = $$(".modes__btn");
-  function setMode(next) {
-    if (next === mode) return;
-    mode = next;
-    modeBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === mode)));
-    grid.classList.toggle("is-chaos", mode === "chaos");
-    const t = reduced ? 0 : 0.9;
-    kit.forEach((k, i) => {
-      const b = $(`.kit__item--${k.id}`), p = place(k);
+  // --- the availability tag: on the desk; up to 860px wide just below it (its middle line, "marketing & growth
+  // roles", needs more room than the desk's left side has there: no margin beside the desk to grow into)
+  const tag = $("#kitTag");
+  const tagBelow = matchMedia("(max-width: 860px)");
+  const placeTag = () => { if (tag) { tag.style.translate = ""; tagBelow.matches ? grid.after(tag) : grid.append(tag); } };
+  placeTag();
+  tagBelow.addEventListener("change", placeTag);
+
+  // --- phone <-> wider screen: the objects move to that layout's spots (drags are let go)
+  narrow.addEventListener("change", () => {
+    kit.forEach((k) => {
+      const b = $(`.kit__item--${k.id}`);
       if (!b) return;
-      gsap.to(b, { left: p.x + "%", top: p.y + "%", width: p.w + "%", "--r": `${p.r}deg`,
-        "--dx": "0px", "--dy": "0px", duration: t, ease: "power3.inOut", delay: reduced ? 0 : i * 0.04 });
+      gsap.killTweensOf(b);
+      setSpot(b, place(k));
+      b.style.setProperty("--dx", "0px"); b.style.setProperty("--dy", "0px");
     });
     music.closeCard();
-    gsap.delayedCall(t + 0.1, () => placeCone()); // the lamp moved
-    // the writing: off the notebook pages and onto the desk (or back)
-    gsap.to(nbInk, { opacity: mode === "chaos" ? 0 : 1, duration: t * 0.5 });
-    if (mode === "chaos") {
-      gsap.fromTo(chaosInk.children, { opacity: 0, y: 18, rotation: 0 },
-        { opacity: 1, y: 0, rotation: 0, duration: t, ease: "back.out(1.6)", stagger: reduced ? 0 : 0.08, delay: t * 0.3 });
-    } else {
-      gsap.to(chaosInk.children, { opacity: 0, duration: t * 0.4 });
-    }
-    play("page");
-  }
-  modeBtns.forEach((b) => b.addEventListener("click", (e) => { if (e.detail) b.blur(); setMode(b.dataset.mode); }));
+    requestAnimationFrame(placeCone);
+  });
 
+  // --- how much to read: Quick read / Deep dive (the desk itself looks the same in both).
+  //     No line of text under the icons (she asked): the name on hover is enough; aria-pressed tells screen readers.
+  const readBtns = $$(".modes__btn");
+  onReadChange((m) => readBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.read === m))));
+  readBtns.forEach((b) => b.addEventListener("click", () => setRead(b.dataset.read)));
+}
+
+// an object's spot on the desk, in % of the desk + its tilt
+function setSpot(b, p) {
+  b.style.left = p.x + "%";
+  b.style.top = p.y + "%";
+  b.style.width = p.w + "%";
+  b.style.setProperty("--r", `${p.r}deg`);
 }
 
 // ------------------------------------------------------------------
@@ -711,10 +732,31 @@ function pass03() {
     <div class="flip__dots" role="group" aria-label="Notebook pages">
       ${roles.map((e, i) => `<button type="button" class="flip__dot" data-i="${i}" aria-label="Page ${i + 1}: ${e.role}">${i + 1}</button>`).join("")}
     </div>`;
+  // Quick read: all three roles at once (company, role, dates, one result), no page turning.
+  // The same words as the notebook pages; shown instead of it when root[data-read="quick"].
+  root3.insertAdjacentHTML("afterend", `
+    <ol class="roles-quick">
+      ${roles.map((e) => `
+      <li class="roles-quick__item">
+        <img class="roles-quick__logo" src="${e.book.logo}?v=${ASSET_V}" alt="" width="480" height="480" loading="lazy" decoding="async" draggable="false" />
+        <div class="roles-quick__text">
+          <h3 class="roles-quick__role">${e.role}</h3>
+          <p class="roles-quick__co">${e.book.company}</p>
+          <p class="roles-quick__meta">${e.book.meta}</p>
+          <p class="roles-quick__result">${e.book.result}</p>
+        </div>
+      </li>`).join("")}
+    </ol>`);
 
-  // page turning: desktop with motion only (the CSS uses the same condition for the 3D layout)
-  const mm = gsap.matchMedia();
-  mm.add("(min-width: 900px) and (prefers-reduced-motion: no-preference)", () => {
+  // page turning: desktop with motion only (the CSS uses the same condition for the 3D layout),
+  // and only in Deep dive (Quick read hides the notebook, so the section isn't pinned)
+  let mm = null;
+  onReadChange((m) => {
+    if (mm) mm.revert();
+    mm = gsap.matchMedia();
+    if (m === "deep") mm.add("(min-width: 900px) and (prefers-reduced-motion: no-preference)", turnPages);
+  });
+  function turnPages() {
     const leaves = $$(".flip__leaf", root3);
     const shades = leaves.map((l) => $(".flip__shade", l));
     const dots = $$(".flip__dot", root3);
@@ -764,17 +806,24 @@ function pass03() {
     const total = tl.duration();
     const stops = [0, 1.35 / total, 2.65 / total]; // progress at which each spread is fully open
 
+    // pinned for about one screen of scrolling (was 2.5): both pages turn within it; the dots jump too
     const st = ScrollTrigger.create({
-      trigger: "#p03", start: "top top", end: "+=" + Math.round(innerHeight * 2.5), pin: true, scrub: 1.1,
+      trigger: "#p03", start: "top top", end: () => "+=" + Math.round(innerHeight * 1.05), pin: true, scrub: 0.8,
+      invalidateOnRefresh: true,
       animation: tl,
     });
     sync();
+    const off = new AbortController(); // the dots' clicks belong to this pin (switching modes rebuilds it)
     dots.forEach((d, i) => d.addEventListener("click", () => {
       const y = st.start + (st.end - st.start) * stops[i] + 2;
       if (lenis) lenis.scrollTo(y, { duration: 1.1 }); else scrollTo(0, y);
-    }));
-    return () => { leaves.forEach((l) => { l.style.zIndex = ""; }); $$(".flip__front", root3).forEach((f) => { f.inert = false; }); };
-  });
+    }, { signal: off.signal }));
+    return () => {
+      off.abort();
+      leaves.forEach((l) => { l.style.zIndex = ""; }); $$(".flip__front", root3).forEach((f) => { f.inert = false; });
+      dots.forEach((d) => d.removeAttribute("aria-current"));
+    };
+  }
 }
 
 // ------------------------------------------------------------------
@@ -793,14 +842,21 @@ function deckSlides(p) {
     `<section class="slide slide--cover">
        <p class="slide__label mono">${[p.kind, p.when].filter(Boolean).join(" · ")}</p>
        <h3 class="slide__client display">${p.client}</h3>
-       <p class="slide__score"><b>${p.score}</b><span class="mono">${p.scoreLabel}</span></p>
+       ${p.score && p.score !== "TODO" ? `<p class="slide__score"><b>${p.score}</b><span class="mono">${p.scoreLabel}</span></p>` : ""}
      </section>`,
     text("Context", p.context + (p.mine ? `<span class="slide__mine"><b class="mono">My part</b> ${p.mine}</span>` : "")),
     text("What we audited", p.audited),
     text("What we found", p.found),
     text("What we recommended", p.recommended),
-    text("Impact", p.impact, "slide--impact"),
-  ];
+    // the last slide shows only a verified result (content.js `result`), never a "pending" line
+    p.result ? text("Impact", p.result, "slide--impact") : "",
+  ].filter(Boolean);
+}
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  })[char]);
 }
 
 function pass05() {
@@ -833,9 +889,15 @@ function pass05() {
     document.documentElement.classList.add("deck-open");
     dlg.showModal();
   };
+  openDeckById = (projectId, triggerEl) => {
+    const project = projects.find((p) => p.id === projectId);
+    if (!project) return false;
+    open(project, triggerEl || null);
+    return true;
+  };
   const close = () => dlg.close();
   dlg.addEventListener("close", () => {
-    if (lenis) lenis.start();
+    if (lenis && !anyDialogOpen()) lenis.start();
     document.documentElement.classList.remove("deck-open");
     if (opener) opener.focus();
   });
@@ -857,35 +919,39 @@ function pass05() {
     if (Math.abs(dx) > 50) go(at + (dx < 0 ? 1 : -1));
   });
 
-  // Glass cards, one per project: cover, title, tag, the question, The Stack, The Impact, Open deck.
-  // Every cover uses the same template (cream paper, the brand name in the serif, one ink colour),
-  // so the four read as a set; the brands' own logos and colours stay inside the decks.
-  // The whole card is clickable (the button's ::after covers it), and the button is the one
-  // keyboard stop per card.
-  const cover = (p) => `
-    <span class="work-card__cover" aria-hidden="true">
-      <span class="work-card__cover-name">${p.client}</span>
-      <span class="work-card__cover-rule"></span>
-      <span class="work-card__cover-kind">${p.kind}</span>
-    </span>`;
-  const sub = (p) => [p.kind, p.when].filter(Boolean).join(" · ");
-  list.classList.add("work-grid");
-  list.innerHTML = projects.map((p, i) => `
-    <article class="work-card" style="--i:${i}" aria-labelledby="work-${p.id}">
-      <div class="work-card__thumb">${cover(p)}</div>
-      <div class="work-card__body">
-        <h3 class="work-card__title" id="work-${p.id}">${p.client}</h3>
-        <p class="work-card__kind">${[p.tag, sub(p)].filter(Boolean).join(" · ")}</p>
-        ${p.question ? `<p class="work-card__question">${p.question}</p>` : ""}
-        <ul class="work-card__facts">
-          <li><b>The Stack:</b> ${(p.stack || ["[TOOLS]"]).join(", ")}</li>
-          <li><b>The Impact:</b> ${p.impact || "[METRIC]"}</li>
-        </ul>
-        <button type="button" class="work-card__open" data-i="${i}" aria-haspopup="dialog">Open deck <span aria-hidden="true">→</span><span class="visually-hidden">: ${p.client}</span></button>
-      </div>
-    </article>`).join("");
-  $$(".work-card__open", list).forEach((b) => b.addEventListener("click", () => open(projects[+b.dataset.i], b)));
-  reveal($$(".work-card", list));
+  // the recipe box of case studies (scripts/recipe-box.js). Its own Copy link uses the page's toast.
+  const toastEl = $("#toast");
+  let toastT = 0;
+  const box = initRecipeBox({
+    root: list, projects, ui: casesUi, gsap, reduced,
+    openDeck: (id, trigger) => openDeckById(id, trigger),
+    scrollToEl: (el) => {
+      if (lenis) lenis.scrollTo(el, { offset: -24, duration: 1.1 });
+      else el.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+    },
+    toast: (msg) => {
+      if (!msg) return;
+      toastEl.textContent = msg; toastEl.classList.add("show");
+      clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove("show"), 1800);
+    },
+  });
+  // opened on a card's link (#case/coop): go to Case Studies. The page keeps laying itself out for
+  // a moment (fonts, then the pinned notebook above adds its scroll space), so the jump is redone
+  // after each layout refresh until the visitor scrolls or presses a key themselves (or 4s pass).
+  if (box.linked) {
+    let pending = true;
+    const stop = () => { pending = false; ScrollTrigger.removeEventListener("refresh", go); };
+    const go = () => {
+      if (!pending) return;
+      const y = $("#p05").getBoundingClientRect().top + scrollY - 24;
+      // Lenis caches the page height and would stop short at the old one: re-measure first
+      if (lenis) { lenis.resize(); lenis.scrollTo(y, { immediate: true, force: true }); } else scrollTo(0, y);
+    };
+    ScrollTrigger.addEventListener("refresh", go);
+    ["wheel", "touchstart", "keydown", "pointerdown"].forEach((t) => addEventListener(t, stop, { once: true, passive: true }));
+    setTimeout(stop, 4000);
+    requestAnimationFrame(go);
+  }
 }
 
 // ------------------------------------------------------------------
@@ -908,31 +974,102 @@ function passAboutMe() {
       scrollTrigger: { trigger: letter, start: "top 82%" } });
   }
 
-  // marquee: one list for everyone, plus an identical copy (aria-hidden) so the loop is seamless
-  const mq = $("#marquee");
-  if (mq && marquee && marquee.length) {
-    const items = marquee.map((m) => `<li><span class="marquee__label">${m.label}:</span> ${m.value}<span class="marquee__sep" aria-hidden="true">✦</span></li>`).join("");
-    mq.innerHTML = `<div class="marquee__track"><ul class="marquee__list">${items}</ul><ul class="marquee__list" aria-hidden="true">${items}</ul></div>`;
-  }
+  // in-page links in the text (e.g. "reading fiction" -> On My Shelf)
+  glideLinks($$('a[href^="#"]', body));
+}
 
-  // in-page links in the text (e.g. "reading fiction" -> On My Shelf): glide there with
-  // the site's smooth scroll, then move keyboard focus to that section's heading
-  $$('a[href^="#"]', body).forEach((a) => a.addEventListener("click", (e) => {
+// in-page links: glide there with the site's smooth scroll, then move keyboard focus to that
+// section's heading (the letter's links, and the menu at the top of the page)
+function glideLinks(links) {
+  links.forEach((a) => a.addEventListener("click", (e) => {
     const target = $(a.getAttribute("href"));
     if (!target) return;
     e.preventDefault();
-    const heading = $(".pass__title", target) || target;
+    const heading = $(".pass__title, h2", target) || target;
     const land = () => { heading.setAttribute("tabindex", "-1"); heading.focus({ preventScroll: true }); };
     history.replaceState(null, "", a.getAttribute("href"));
-    if (lenis) lenis.scrollTo(target, { offset: -24, duration: 1.4, onComplete: land });
+    if (lenis) lenis.scrollTo(target, { offset: -24, duration: reduced ? 0 : 1.4, immediate: reduced, onComplete: land });
     else { target.scrollIntoView({ block: "start" }); land(); }
   }));
 }
 
-// On My Shelf: two wooden shelves of books (scripts/bookshelf.js)
+// On My Shelf: two red wall shelves of books, read + up next, books draggable (scripts/bookshelf.js)
 function passBookshelf() {
   const root = $("#shelves");
   if (root) initBookshelf({ root, books, gsap, reduced, getLenis: () => lenis });
+}
+
+// Heading marks (✦ ⌘ ^_^, inline SVGs in index.html): each loops for as long as its heading is near the screen
+// (paused off screen, restarted from the top when it comes back). GSAP tweens SVG attributes, which every browser
+// redraws (Safari froze CSS keyframes on these until hovered). Reduced motion: the still marks stay.
+function liveMarks() {
+  if (reduced) return;
+  const tl = () => gsap.timeline({ repeat: -1, paused: true });
+  const build = {
+    // ⌘: one pen line (pathLength 1) draws itself, rests, then lifts off from where it started
+    cmd(m) {
+      const pen = m.querySelector(".mark__pen");
+      pen.setAttribute("stroke-dasharray", "1 1.1");
+      return tl()
+        .fromTo(pen, { attr: { "stroke-dashoffset": 1.05 } }, { attr: { "stroke-dashoffset": 0 }, duration: 2.15, ease: "power2.inOut", immediateRender: false })
+        .to(pen, { attr: { "stroke-dashoffset": -1.05 }, duration: 1, ease: "power2.inOut" }, "+=1.9")
+        .set({}, {}, "+=.35");
+    },
+    // ✦: rests, then one twinkle: turns and swells, a warm halo, a glint crosses it, two baby sparkles pop
+    star(m) {
+      const body = m.querySelector(".mark__body"), halo = m.querySelector(".mark__halo"), glint = m.querySelector(".mark__glint");
+      const at = (r, s) => `rotate(${r} 12 12) translate(12 12) scale(${s}) translate(-12 -12)`;
+      const t = tl().set({}, {}, 0)
+        .to(body, { attr: { transform: at(22, 1.24) }, duration: .35, ease: "power2.out" }, 2.6)
+        .to(body, { attr: { transform: at(-5, .94) }, duration: .4, ease: "power1.inOut" }, 2.95)
+        .to(body, { attr: { transform: at(0, 1) }, duration: .4, ease: "power1.out" }, 3.35)
+        .fromTo(halo, { attr: { opacity: 0, r: 7 } }, { attr: { opacity: 1, r: 14 }, duration: .4, ease: "power2.out", immediateRender: false }, 2.6)
+        .to(halo, { attr: { opacity: 0, r: 16 }, duration: .8, ease: "power1.out" }, 3)
+        .fromTo(glint, { attr: { x: -6.5 } }, { attr: { x: 25.5 }, duration: .85, ease: "power2.inOut", immediateRender: false }, 2.65);
+      m.querySelectorAll(".mark__mini").forEach((g, i) => {
+        const p = g.dataset.at, size = g.dataset.size;
+        const mini = (r, s) => `translate(${p}) rotate(${r}) scale(${s}) translate(-12 -12)`;
+        const go = 2.8 + i * .14;
+        t.fromTo(g, { attr: { transform: mini(0, 0) } }, { attr: { transform: mini(45, size) }, duration: .35, ease: "back.out(3)", immediateRender: false }, go)
+          .to(g, { attr: { transform: mini(90, 0) }, duration: .6, ease: "power2.in" }, go + .35);
+      });
+      return t.set({}, {}, 4.4);
+    },
+    // ^_^: starts as -_-. Each dash splits in the middle and its halves swing up to meet in a point: ^.
+    // An arm is a 6.5-long line from its outer end; side -1 = left half, 1 = right half; caret = 40°, apex at y 6.
+    face(m) {
+      const t = tl().set({}, {}, 0);
+      m.querySelectorAll(".mark__arm").forEach((arm) => {
+        const cx = +arm.dataset.cx, k = +arm.dataset.side;
+        const at = (dx, y, r) => ({ attr: { transform: `translate(${cx + k * dx} ${y}) rotate(${k * r})` } });
+        const d = cx > 20 ? .04 : 0; // the right eye a blink behind the left
+        // the change itself: .78s to ^_^, .28s back (her pace, 2026-12-23: ~1.8x the first version)
+        t.set(arm, at(6.5, 11.5, 0), 0)                                                      // -_-
+          .to(arm, { ...at(7.9, 12, 0), duration: .21, ease: "power1.inOut" }, 1.54 + d)     // the dash splits
+          .to(arm, { ...at(4.18, 10.48, 50), duration: .36, ease: "power3.out" }, 1.75 + d)  // swings up, a touch past
+          .to(arm, { ...at(4.98, 10.18, 40), duration: .21, ease: "power1.out" }, 2.11 + d)  // ^_^
+          .to(arm, { ...at(6.5, 11.5, 0), duration: .28, ease: "power2.inOut" }, 5.25 + d);  // eyes close: -_-
+      });
+      const mouth = m.querySelector(".mark__mouth");
+      const smile = (s) => ({ attr: { transform: `translate(20 21) scale(${s} 1) translate(-20 -21)` } });
+      t.set(mouth, smile(.8), 0)
+        .to(mouth, { ...smile(1), duration: .4, ease: "power2.out" }, 1.68)
+        .to(mouth, { ...smile(.8), duration: .28, ease: "power2.inOut" }, 5.25);
+      return t.set({}, {}, 6.4);
+    },
+  };
+  const loops = new Map();
+  $$(".mark").forEach((m) => {
+    const kind = Object.keys(build).find((k) => m.classList.contains(`mark--${k}`));
+    if (kind) loops.set(m, build[kind](m));
+  });
+  if (!loops.size) return;
+  if (!("IntersectionObserver" in window)) { loops.forEach((t) => t.play()); return; }
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    const t = loops.get(e.target);
+    if (e.isIntersecting) t.restart(); else t.pause();
+  }), { rootMargin: "15% 0px 15% 0px" }); // starts just before it scrolls into view
+  loops.forEach((_, m) => io.observe(m));
 }
 
 function revealTitles() {
@@ -981,34 +1118,35 @@ function revealTitles() {
 // Contact + chrome
 // ------------------------------------------------------------------
 function contact() {
-  const btn = $("#mailto"), pop = $("#emailPop"), send = $("#mailtoLink");
-  btn.textContent = meta.email;
-  send.href = `mailto:${meta.email}`;
+  const mail = $("#mailto"), copy = $("#copyEmail");
+  mail.textContent = meta.email;
+  mail.href = `mailto:${meta.email}`;
   $("#resume").href = meta.resume;
+  if ($("#navCv")) $("#navCv").href = meta.resume;
+  glideLinks($$('.topnav a[href^="#"]')); // the menu at the top: Case studies, About, Contact
   $("#linkedin").href = meta.linkedin;
   if ($("#github") && meta.github) $("#github").href = meta.github;
 
-  // email menu: Copy email / Send an email. Closes on outside click, Esc, or after a choice.
-  const setOpen = (on, kb = false) => {
-    pop.hidden = !on;
-    btn.setAttribute("aria-expanded", String(on));
-    if (on && kb) pop.querySelector("[role=menuitem]").focus(); // keyboard: move focus into the menu
-  };
-  btn.addEventListener("click", (e) => setOpen(pop.hidden, e.detail === 0));
-  document.addEventListener("pointerdown", (e) => { if (!pop.hidden && !e.target.closest(".email-menu")) setOpen(false); });
-  pop.addEventListener("keydown", (e) => {
-    const items = $$("[role=menuitem]", pop), i = items.indexOf(document.activeElement);
-    if (e.key === "Escape") { setOpen(false); btn.focus(); }
-    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); items[(i + (e.key === "ArrowDown" ? 1 : items.length - 1)) % items.length].focus(); }
-  });
-  send.addEventListener("click", () => setOpen(false));
-
+  // Copy: the button itself says "Copied" for a moment; the toast (role=status) tells screen readers
   const toast = $("#toast");
-  $("#copyEmail").addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(meta.email); } catch {}
-    setOpen(false); btn.focus();
+  let t = 0;
+  copy.addEventListener("click", async () => {
+    let ok = false;
+    try { await navigator.clipboard.writeText(meta.email); ok = true; } catch {
+      // older browsers / no clipboard permission: the old way
+      const ta = Object.assign(document.createElement("textarea"), { value: meta.email });
+      ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;opacity:0";
+      document.body.appendChild(ta); ta.select();
+      try { ok = document.execCommand("copy"); } catch {}
+      ta.remove();
+    }
+    if (!ok) getSelection().selectAllChildren(mail); // last resort: select it, ready for Ctrl+C / ⌘C
+    copy.textContent = ok ? "Copied" : "Copy";
+    copy.classList.toggle("is-done", ok);
+    toast.textContent = ok ? "Email copied" : "Selected: press Ctrl+C or ⌘C to copy";
     toast.classList.add("show");
-    setTimeout(() => toast.classList.remove("show"), 1600);
+    clearTimeout(t);
+    t = setTimeout(() => { toast.classList.remove("show"); copy.textContent = "Copy"; copy.classList.remove("is-done"); }, 1800);
   });
 }
 
@@ -1105,8 +1243,8 @@ function draggables() {
     addEventListener("pointercancel", up);
   };
   make($(".flip__book"));
-  make($(".letter-wrap"));
-  $$("#shelves .shelf").forEach(make);
+  make($(".letter-wrap"));   // (the shelves stay put: their books are dragged instead, bookshelf.js)
+  make($(".kit__tag"));      // the availability tag on the desk
 }
 
 // ------------------------------------------------------------------
@@ -1128,7 +1266,8 @@ function bgDoodles() {
     if (!host) return;
     // "img:name" = one of her drawings, scanned: an ink mask filled with the ink colour, so it matches the SVG doodles
     const art = name.startsWith("img:")
-      ? `<span class="doodle doodle--ink" style="--ink:url('assets/doodles/${name.slice(4)}.png?v=${ASSET_V}')"></span>`
+      // (absolute URL: Chrome resolves a url() inside a CSS variable against the stylesheet, i.e. styles/)
+      ? `<span class="doodle doodle--ink" style="--ink:url('${new URL(`assets/doodles/${name.slice(4)}.png?v=${ASSET_V}`, document.baseURI).href}')"></span>`
       : doodles[name];
     if (!art) return;
     host.insertAdjacentHTML("beforeend", `<span class="bg-doodle${name.startsWith("img:") ? " bg-doodle--ink" : ""}" aria-hidden="true" style="${pos}; --r:${r}deg">${art}</span>`);
@@ -1194,7 +1333,7 @@ function clockFace(btn) {
 // ------------------------------------------------------------------
 async function init() {
   // Build all passes defensively — one failure must not freeze the page.
-  const passes = { themeSwitch, bgDoodles, coffeeProgress: () => initCup({ gsap, reduced, getLenis: () => lenis }), passKit, passToolkit, pass03, pass05, passAboutMe, passBookshelf, revealTitles, draggables, contact, contactForm };
+  const passes = { themeSwitch, bgDoodles, coffeeProgress: () => initCup({ gsap, reduced, getLenis: () => lenis }), passKit, passToolkit, pass03, pass05, passAboutMe, passBookshelf, revealTitles, liveMarks, draggables, contact, contactForm };
   for (const [name, fn] of Object.entries(passes)) {
     try { fn(); } catch (e) { console.error(`[${name}] failed:`, e); }
   }
