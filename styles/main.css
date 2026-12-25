@@ -1588,7 +1588,22 @@ html.is-dragging-obj, html.is-dragging-obj * { user-select: none !important; -we
    - Case cards: question, role, result and the deck (no "what I did", no frameworks)
    - The letter: its first paragraph
    ============================================================ */
-.roles-quick { display: none; }
+/* the cards follow the theme: dark ink on cream in Iced Latte, inverted (cream ink on espresso) in Espresso */
+.roles-quick {
+  display: none;
+  --rq-card: var(--bg); --rq-ink: var(--roast); --rq-meta: var(--espresso);
+  --rq-shadow: 0 1px 1px rgba(43, 29, 22, .1), 0 18px 30px -18px rgba(43, 29, 22, .45);
+}
+:root[data-theme="dark"] .roles-quick {
+  --rq-card: var(--surface); --rq-ink: var(--text); --rq-meta: var(--accent);
+  --rq-shadow: 0 0 0 1px var(--border), 0 18px 30px -18px rgba(0, 0, 0, .7);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .roles-quick {
+    --rq-card: var(--surface); --rq-ink: var(--text); --rq-meta: var(--accent);
+    --rq-shadow: 0 0 0 1px var(--border), 0 18px 30px -18px rgba(0, 0, 0, .7);
+  }
+}
 :root[data-read="quick"] #flip { display: none; }
 :root[data-read="quick"] .roles-quick {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.2vw, 30px);
@@ -1596,13 +1611,13 @@ html.is-dragging-obj, html.is-dragging-obj * { user-select: none !important; -we
 }
 .roles-quick__item {
   display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: start; gap: 18px;
-  padding: clamp(20px, 2.2vw, 30px); border-radius: 6px; background: var(--paper); color: var(--roast);
-  box-shadow: 0 1px 1px rgba(43, 29, 22, .1), 0 18px 30px -18px rgba(43, 29, 22, .45);
+  padding: clamp(20px, 2.2vw, 30px); border-radius: 6px; background: var(--rq-card); color: var(--rq-ink);
+  box-shadow: var(--rq-shadow);
 }
 .roles-quick__logo { width: 56px; height: 56px; border-radius: 16%; box-shadow: 0 6px 12px -6px rgba(43, 29, 22, .45); }
 .roles-quick__role { font: 700 var(--fs-24)/1.15 var(--font); letter-spacing: -.01em; font-variation-settings: "opsz" 96, "SOFT" 50; text-wrap: balance; }
 .roles-quick__co { margin-top: 6px; font: 600 var(--fs-16)/1.35 var(--font); }
-.roles-quick__meta { margin-top: 2px; font: 500 var(--fs-13)/1.4 var(--font); letter-spacing: .06em; color: var(--espresso); }
+.roles-quick__meta { margin-top: 2px; font: 500 var(--fs-13)/1.4 var(--font); letter-spacing: .06em; color: var(--rq-meta); }
 .roles-quick__result { margin-top: 12px; font: italic 500 var(--fs-18)/1.4 var(--font); }
 @media (max-width: 1100px) { :root[data-read="quick"] .roles-quick { grid-template-columns: minmax(0, 1fr); } }
 :root[data-read="quick"] .case-card__row--did,
