@@ -18,8 +18,8 @@ export const meta = {
     "B2B implementation professional with 2+ years managing onboarding for 65+ enterprise accounts. Cut client churn 15% and reduced onboarding cycles 30% through CRM optimisation and structured account management.",
   title: "Marketing & Growth", // written under her name on the notebook
   tagline: "Helping businesses turn marketing efforts into measurable growth.",
-  // the tag on the desk, one entry per line (her lines, 2026-12-24: "marketing & growth" never split)
-  availability: ["Open to", "marketing & growth roles", "from May 2027"],
+  // the tag on the desk, one entry per line (her lines, 2026-12-26: "marketing & growth" never split)
+  availability: ["Open to", "marketing & growth internships", "from May 2027"],
   // Contact form. FormSubmit forwards submissions to the email in the URL.
   // The FIRST submission sends an activation email to that inbox: click it once.
   formEndpoint: "https://formsubmit.co/ajax/yeduvakaharshitha@gmail.com",
@@ -296,24 +296,24 @@ export const playlist = {
 //            shows a monogram tile using `mark`
 //   accent = lanyard + badge colour: "espresso" | "caramel" | "cherry" | "roast"
 // Order here = order on the page, left to right.
-// Order: strongest first (newest job), education last.
+// Order: her master's (current) first, then the jobs, newest first. The notebook needs exactly 3 entries with a `book`.
+// ohmyATS was removed on 2026-12-26 at her request (not on her CV); its entry is in git history (commit 9ec3502).
 export const experience = [
   {
-    dates: "Mar 2026 – Present",
-    type: "work",
-    org: "ohmyATS",
-    logo: "assets/logos/ohmyats.png",
-    mark: "oA",
-    link: "https://ohmyats.lovable.app/",
-    role: "Founder & Developer",
+    dates: "2024 – 2027",
+    type: "education",
+    org: "SKEMA Business School",
+    logo: "assets/logos/skema.png",
+    mark: "S",
+    role: "MSc International Marketing & Business Development",
     city: "Paris",
-    accent: "cherry",
-    result: "Built a CV-screening tool from scratch, solo.",
-    // "The Story So Far" notebook spread: logo + company on the left page, what she did on the right
-    book: { company: "ohmyATS", meta: "Mar 2026 – Present · Paris", logo: "assets/logos/ohmyats-tile.avif",
-      result: "built it solo, in 3 languages", line: "Tuned on 100+ real CVs, in English, French and German.",
-      doodle: "laptop", tilt: -2 },
-    detail: "It scores graduate CVs against ATS filters in English, French and German, tuned on 100+ real profiles.",
+    accent: "skema",
+    result: "Coursework in brand strategy, GTM strategy and market research.",
+    // facts from her CV. No `line`: the internship is on the desk tag (meta.availability), she didn't want it twice
+    book: { company: "SKEMA Business School", meta: "2024 – 2027 · Paris", logo: "assets/logos/skema.png",
+      result: "brand strategy, go‑to‑market and market research", line: "",
+      doodle: "open-book", tilt: -2 },
+    detail: "Plus design-led marketing and ROI analysis.",
   },
   {
     dates: "Aug 2025 – Jan 2026",
@@ -345,18 +345,6 @@ export const experience = [
       doodle: "clipboard", tilt: -1.2 },
     detail: "Across 25+ SME accounts. Also onboarded 65+ enterprise clients, including Zivame and Future Group.",
   },
-  {
-    dates: "2024 – 2027",
-    type: "education",
-    org: "SKEMA Business School",
-    logo: "assets/logos/skema.png",
-    mark: "S",
-    role: "MSc International Marketing & Business Development",
-    city: "Paris",
-    accent: "skema",
-    result: "Coursework in brand strategy, GTM strategy and market research.",
-    detail: "Plus design-led marketing and ROI analysis.",
-  },
 ];
 
 // Case studies: index cards in a recipe box (scripts/recipe-box.js). Every card uses the same template:
@@ -375,34 +363,8 @@ export const experience = [
 //   3. Add to the project:  slides: ["assets/decks/coop/01.jpg", "assets/decks/coop/02.jpg"],
 // Without `slides`, the deck is built from context / audited / found / recommended / impact.
 // To add a new case study, copy one { ... } block and change the text.
-// The order below is the order in the box (hers, 2026-12-24).
+// The order below is the order in the box (hers, 2026-12-25: AI Brand Perception, FIA WEC, Comintelli first).
 export const projects = [
-  {
-    id: "comintelli",
-    // the real deck (PDF exported to images, assets/decks/comintelli/01..24.jpg)
-    slides: Array.from({ length: 24 }, (_, i) => `assets/decks/comintelli/${String(i + 1).padStart(2, "0")}.jpg`),
-    client: "Comintelli",
-    tag: "SKEMA case study", // shown under the name, so nobody thinks she worked for the brand
-    // the question, one line under the cover (from her deck’s cover slide)
-    question: ["Half its customers are in America.", "Every decision is made in Kista."],
-    work: "Strategy",
-    role: "Business Strategy Consultant.", // her words, 2026-12-23
-    cta: "Follow the American leap", // the card’s button (her words, 2026-12-24); without one: casesUi.open
-    frameworks: ["Ecosystem Strategy (Jacobides)", "Value Net", "CAGE Distance Framework", "Porter’s Diamond", "FSA–CSA Matrix",
-      "OLI Paradigm (Dunning)", "Market Entry Modes", "Uppsala Internationalisation Model", "Hofstede’s Cultural Dimensions"], // her list, 2026-12-24
-    // result: her CV (2026-11-19) + deck slides 11, 12, 16
-    result: "A partner-led US entry that avoided a sales hire costing 92% of cash reserves.",
-    kind: "International Business Development Strategy",
-    when: "", // no date shown
-    score: "12 mo",
-    scoreLabel: "US ENTRY ROADMAP",
-    context: "Swedish competitive-intelligence SaaS: SEK 30m ARR, flat for a year, with half its customers in North America and every decision made in Kista.",
-    audited: "Value chain, Porter’s Diamond, CAGE distance, decision rights and the Sweden–US culture gap.",
-    found: "A method rivals can’t copy, run entirely from one office: nobody in America can approve a price or sign a partner, and missing SOC 2 / ISO 27001 stalls US deals.",
-    recommended: "Keep the method in Kista, let certified partners sell and serve, and give a Head of the Americas written decision rights.",
-    // her CV (2026-11-19) + deck slides 11, 12, 16: a partner-led plan instead of a sales hire costing 92% of cash
-    impact: "A partner-led US entry that avoided a sales hire costing 92% of cash reserves.",
-  },
   // Added 2026-12-24 from her deck, replaced the same day by her updated one, "espresso yourself (4).pdf" (14 slides;
   // new cover line, Kitsuné's "never heard of it" now 30%, slide subtitles, slide 7's gluten-free line). Shown as
   // "AI Brand Perception" everywhere (box, card, deck viewer): her title. Every line below is from the slides. Not in
@@ -460,6 +422,32 @@ export const projects = [
     recommended: "Appoint stichd on a revenue share (15% in 2027, rising to 18–20%), launch the e-shop in April 2027, and have regional stock ready 3 days before each race.", // slides 9, 5/6, 15
   },
   {
+    id: "comintelli",
+    // the real deck (PDF exported to images, assets/decks/comintelli/01..24.jpg)
+    slides: Array.from({ length: 24 }, (_, i) => `assets/decks/comintelli/${String(i + 1).padStart(2, "0")}.jpg`),
+    client: "Comintelli",
+    tag: "SKEMA case study", // shown under the name, so nobody thinks she worked for the brand
+    // the question, one line under the cover (from her deck’s cover slide)
+    question: ["Half its customers are in America.", "Every decision is made in Kista."],
+    work: "Strategy",
+    role: "Business Strategy Consultant.", // her words, 2026-12-23
+    cta: "Follow the American leap", // the card’s button (her words, 2026-12-24); without one: casesUi.open
+    frameworks: ["Ecosystem Strategy (Jacobides)", "Value Net", "CAGE Distance Framework", "Porter’s Diamond", "FSA–CSA Matrix",
+      "OLI Paradigm (Dunning)", "Market Entry Modes", "Uppsala Internationalisation Model", "Hofstede’s Cultural Dimensions"], // her list, 2026-12-24
+    // result: her CV (2026-11-19) + deck slides 11, 12, 16
+    result: "A partner-led US entry that avoided a sales hire costing 92% of cash reserves.",
+    kind: "International Business Development Strategy",
+    when: "", // no date shown
+    score: "12 mo",
+    scoreLabel: "US ENTRY ROADMAP",
+    context: "Swedish competitive-intelligence SaaS: SEK 30m ARR, flat for a year, with half its customers in North America and every decision made in Kista.",
+    audited: "Value chain, Porter’s Diamond, CAGE distance, decision rights and the Sweden–US culture gap.",
+    found: "A method rivals can’t copy, run entirely from one office: nobody in America can approve a price or sign a partner, and missing SOC 2 / ISO 27001 stalls US deals.",
+    recommended: "Keep the method in Kista, let certified partners sell and serve, and give a Head of the Americas written decision rights.",
+    // her CV (2026-11-19) + deck slides 11, 12, 16: a partner-led plan instead of a sales hire costing 92% of cash
+    impact: "A partner-led US entry that avoided a sales hire costing 92% of cash reserves.",
+  },
+  {
     id: "dior",
     // the real deck (PDF exported to images, assets/decks/dior/01..16.jpg)
     slides: Array.from({ length: 16 }, (_, i) => `assets/decks/dior/${String(i + 1).padStart(2, "0")}.jpg`),
@@ -507,8 +495,8 @@ export const projects = [
     // assets/decks/coop/01..19.jpg). ?v= = the deck's version: change it when the images are replaced.
     slides: Array.from({ length: 19 }, (_, i) => `assets/decks/coop/${String(i + 1).padStart(2, "0")}.jpg?v=20261225`),
   },
-  // ohmyATS and Keka were removed from the case files on 2026-12-24 at her request: they’re her jobs, already in
-  // The Story So Far (experience[] above), with no deck of their own, so they read as duplicates here.
+  // ohmyATS and Keka were removed from the case files on 2026-12-24 at her request (no deck of their own; Keka is in
+  // The Story So Far, experience[] above).
   // Eco-Packaging (id maya, deck assets/decks/maya/) and Samsung (assets/decks/samsung/) were removed the same day,
   // also at her request ("ill add smth else"); their blocks are kept outside the site, their deck images stay on disk.
 ];

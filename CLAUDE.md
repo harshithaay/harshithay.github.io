@@ -15,8 +15,8 @@ iFrame embed (loaded on first play; 30s previews unless logged in). Vinyl record
 Below it: "The Story So Far" badges, case studies, About (a letter on ruled paper, same cream #FBF6EC as the notebook and case-study covers, soft tone, no specks: text from content.js `about`, no photo (removed at her request), signature.png, her wooden knight photo cut out as assets/objects/knight.avif; the ruled lines follow `--lh`, so keep paragraph spacing at one line), "On My Shelf" (scripts/bookshelf.js: books from content.js `books`, covers in assets/covers/<slug>.jpg; click a spine = tip, neighbours lean, slide out + turn to the cover in a <dialog>; tunables at the top of bookshelf.js), contact. (ohmyATS demo removed: its badge
 links to the real product instead.) She asked for: no CV-copy intro, no object labels/numbers,
 no Spotify, warm coffee palette, no em dashes (—) in visible copy, no skills section,
-no "PASS" rail labels. Experience = "The Story So Far ✦" (2026-11-19, replaced the coffee bags): a flip-book notebook, one spread per WORK role,
-newest first (content.js `experience[].book`: company, meta "dates · city", logo, result, line, doodle, tilt).
+no "PASS" rail labels. Experience = "The Story So Far ✦" (2026-11-19, replaced the coffee bags): a flip-book notebook, one spread per entry with a `book`:
+SKEMA master's, Nomad X, Keka (ohmyATS removed 2026-12-26 at her request, SKEMA took its place), newest first (content.js `experience[].book`: company, meta "dates · city", logo, result, line, doodle, tilt).
 Left page = the company's logo tile (assets/logos/*-tile.avif, her files; ohmyATS converted from Display P3 to sRGB), taped
 and tilted, alt="" because the company name is written under it, then dates · city in small caps. Right page = role (h3),
 result (Fraunces italic, dark caramel; one-font rule, so no Caveat), one line, doodle (scripts/doodles.js, inlined from her
@@ -47,7 +47,7 @@ The menu's CV pill OPENS the PDF in a new tab (her request, 2026-12-24: no autom
 viewer has its own download button): target=_blank, no download attribute. Contact's "Download CV" still downloads.
 Availability tag (2026-12-24): meta.availability is no longer written in the notebook; it's on a small paper tag with
 washi tape (.kit__tag, italic), on the desk's left between the headphones and the camera (clear of the tools fan).
-Her three lines, centred, always (meta.availability is a list: "Open to" / "marketing & growth roles" / "from May 2027"; the
+Her three lines, centred, always (meta.availability is a list: "Open to" / "marketing & growth internships" / "from May 2027"; the
 middle one never splits): the tag is as wide as its longest line and grows LEFT from a right edge at 16.5% of the
 desk (clear of the notebook), into the margin beside the desk; text 13-19px with the desk. .kit__grid > .kit__tag
 must stay position:absolute (.is-draggable's relative would shift it by its `right`). Up to 860px wide there's no

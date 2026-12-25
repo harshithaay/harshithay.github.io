@@ -6,7 +6,7 @@ import { doodles } from "./doodles.js?v=20261121b";
 import { initCup } from "./cup.js?v=20261121b";
 import {
   meta, about, kit, tools, experience, projects, casesUi, playlist, books,
-} from "./content.js?v=20261225b";
+} from "./content.js?v=20261225c";
 import { initRecipeBox } from "./recipe-box.js?v=20261224i";
 
 const { gsap, ScrollTrigger, Lenis } = window;
@@ -682,8 +682,8 @@ function passToolkit() {
 }
 
 // ------------------------------------------------------------------
-// The Story So Far: a flip-book notebook (content.js `experience[].book`), one spread per role,
-// newest first. Left page = company logo (taped, slightly tilted) + name + city/dates; right page = what she did.
+// The Story So Far: a flip-book notebook (content.js `experience[].book`), one spread per entry
+// (her master's, then her jobs), newest first. Left page = company logo (taped, slightly tilted) + name + city/dates; right page = what she did.
 //
 // One set of HTML for every layout (CSS decides):
 //   photo 1 (left page) | leaf 1 = [role 1 text | back: photo 2] | leaf 2 = [role 2 | back: photo 3] | role 3
@@ -695,7 +695,7 @@ function passToolkit() {
 // ------------------------------------------------------------------
 function pass03() {
   const root3 = $("#flip");
-  const roles = experience.filter((e) => e.type === "work" && e.book);
+  const roles = experience.filter((e) => e.book);
   if (!root3 || roles.length !== 3) return;
 
   // left page: the company's logo (a square tile, taped on, slightly tilted), its name, city + dates.
@@ -713,7 +713,7 @@ function pass03() {
     <article class="flip__face flip__text ${cls}" data-n="${n}" aria-labelledby="flip-role-${n}"><div class="flip__in">
       <h3 class="flip__role" id="flip-role-${n}">${e.role}</h3>
       <p class="flip__result">${e.book.result}</p>
-      <p class="flip__line">${e.book.line}</p>
+      ${e.book.line ? `<p class="flip__line">${e.book.line}</p>` : ""}
       ${e.link ? `<a class="flip__link" href="${e.link}" target="_blank" rel="noopener">Visit ${e.org}<span class="visually-hidden"> (opens in a new tab)</span></a>` : ""}
       <span class="flip__doodle-wrap" aria-hidden="true">${doodles[e.book.doodle] || ""}</span>
     </div></article>`;
