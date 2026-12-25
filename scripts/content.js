@@ -9,10 +9,11 @@ export const meta = {
   location: "Paris, France",
   coords: "48.8566° N · 2.3522° E",
   email: "yeduvakaharshitha@gmail.com",
-  linkedin: "https://www.linkedin.com/in/harshithayeduvaka/",
-  github: "https://github.com/harshithayeduvaka",
+  // her new handles (her CV, 2026-12-24; the old GitHub address no longer exists)
+  linkedin: "https://www.linkedin.com/in/harshithaay/",
+  github: "https://github.com/harshithaay",
   portfolio: "#", // TODO: real portfolio/repo URL
-  resume: "resume.pdf",
+  resume: "resume.pdf?v=20261224", // her CV (FlowCV, 2026-12-24); change the ?v= when the file is replaced
   positioning:
     "B2B implementation professional with 2+ years managing onboarding for 65+ enterprise accounts. Cut client churn 15% and reduced onboarding cycles 30% through CRM optimisation and structured account management.",
   title: "Marketing & Growth", // written under her name on the notebook
@@ -325,9 +326,9 @@ export const experience = [
     accent: "nomadx",
     result: "Lifted email open rates 15% by A/B testing.",
     book: { company: "Nomad X Collective", meta: "Aug 2025 – Jan 2026 · Berlin", logo: "assets/logos/nomadx-tile.avif",
-      result: "A/B tests lifted email opens +15%", line: "Followers +12%, engagement +17%, Meta Ads tracked for ROI.",
+      result: "A/B tests lifted email opens +15%", line: "Followers +12%, engagement +17%, Google Ads tracked for ROI.", // Google Ads: her CV + her answer, 2026-12-24
       doodle: "envelope-ab", tilt: 1.6 },
-    detail: "Found the message that drove sign-ups. Grew followers 12% and engagement 17%, and ran Meta Ads.",
+    detail: "Found the message that drove sign-ups. Grew followers 12% and engagement 17%, and ran Google Ads.",
   },
   {
     dates: "Jan 2023 – Jul 2024",
@@ -405,13 +406,14 @@ export const projects = [
   // Added 2026-12-24 from her deck, replaced the same day by her updated one, "espresso yourself (4).pdf" (14 slides;
   // new cover line, Kitsuné's "never heard of it" now 30%, slide subtitles, slide 7's gluten-free line). Shown as
   // "AI Brand Perception" everywhere (box, card, deck viewer): her title. Every line below is from the slides. Not in
-  // the deck, so not shown yet: her role and a school/course tag.
+  // the deck, so not shown yet: a school/course tag. Her role: from her CV (2026-12-24), her yes the same day.
   {
     id: "ai-brand-perception",
     // her deck (PDF exported to images, assets/decks/ai-brand-perception/01..14.jpg)
     slides: Array.from({ length: 14 }, (_, i) => `assets/decks/ai-brand-perception/${String(i + 1).padStart(2, "0")}.jpg`),
     client: "AI Brand Perception", // her title (2026-12-24); the deck itself is called "espresso yourself?"
     cta: "Spot the perception gap", // her words, 2026-12-24
+    role: "Cuvée Noire’s brand audit and AI search visibility.", // her CV: "Brand Audit and AI Search Visibility, Cuvée Noire"
     // her cover, slide 1 (updated deck: "Six brands, six identities, does AI really know your café?")
     question: ["Six brands, six identities:", "does AI really know your café?"],
     work: "Marketing",
@@ -429,14 +431,19 @@ export const projects = [
   },
   // Added 2026-12-24 from her PDF deck (Marketing, as she asked); the deck was replaced the same day by her updated
   // file ("Copy of FIA WEC - GroupA-Team 3 - global merchandising partner.pdf"). Every line below is from the slides
-  // (the slide numbers in the notes are the updated deck’s). Not in the deck, so not shown yet: her role and a
-  // school/course tag.
+  // (the slide numbers in the notes are the updated deck’s). Not in the deck, so not shown yet: a school/course
+  // tag. Her role: from her CV (2026-12-24, "Marketing and Digital Strategy - FIA WEC"), her yes the same day.
   {
     id: "fia-wec",
-    // her updated deck (PDF exported to images, assets/decks/fia-wec/01.jpg onwards; length = its number of pages)
-    slides: Array.from({ length: 15 }, (_, i) => `assets/decks/fia-wec/${String(i + 1).padStart(2, "0")}.jpg`),
+    // her updated deck (PDF exported to images, assets/decks/fia-wec/01.jpg onwards; length = its number of pages).
+    // 2026-12-25: her new file ("FIA WEC - GroupA-Team 3 - global merchandising partner.pdf"): a new cover, the other
+    // 14 slides unchanged. ?v= = the deck's version: change it when the images are replaced.
+    slides: Array.from({ length: 15 }, (_, i) => `assets/decks/fia-wec/${String(i + 1).padStart(2, "0")}.jpg?v=20261225`),
     client: "FIA WEC",
     cta: "Take the merch beyond the track", // her words, 2026-12-24
+    // her CV: segmented the audience into 3 consumer groups, planned the first official e-shop launch, and a plan to
+    // turn 1M+ app users into known customers
+    role: "Marketing and digital strategy: the audience segments, the e-shop launch plan and app sign-ups.",
     // slides 1 + 3 ("Selecting the best global merchandising partner"; "€1M royalties a year", "no website/e-shop")
     question: ["€1M a year in royalties and no e-shop:", "which partner should sell WEC’s merchandise worldwide?"], // her line break
     work: "Marketing",
@@ -494,10 +501,11 @@ export const projects = [
     mine: "Resources & capabilities, the VRIN analysis, and the verdict on whether Coop Atlantique has a competitive advantage.",
     audited: "Porter’s Five Forces (rivalry 2.875/3 and buyer power 2/3, both high), VRIN, and ROS/ROA/asset turnover against Carrefour, Auchan, Casino and Aldi.",
     found: "A real but narrow advantage: the cooperative model and local, ethical sourcing are rare and hard to copy, but only for a niche segment. ROA sat at 0% in 2023 and revenue stalled around €1.04B.",
-    recommended: "Refocus on related diversification: an organic/local private label, click-and-collect and e-commerce, niche formats (zero-waste stores, a discount banner), and an SEO/SEM keyword strategy.",
+    recommended: "Refocus on related diversification: an organic/local private label, click-and-collect and e-commerce, niche formats (zero-waste stores, a discount banner), and an SEO/SEM keyword strategy.", // slide 16; SEO/SEM: her CV ("Defined actionable SEO/SEM keyword strategies"), not in her 2026-12-25 deck
     impact: "Improved cross-functional decision-making efficiency 10%.",
-    // the real deck (PDF exported to images, assets/decks/coop/01..19.jpg)
-    slides: Array.from({ length: 19 }, (_, i) => `assets/decks/coop/${String(i + 1).padStart(2, "0")}.jpg`),
+    // her deck, redesigned (2026-12-25, "Coop Atlantique Strategy (1).pdf"; PDF exported to images,
+    // assets/decks/coop/01..19.jpg). ?v= = the deck's version: change it when the images are replaced.
+    slides: Array.from({ length: 19 }, (_, i) => `assets/decks/coop/${String(i + 1).padStart(2, "0")}.jpg?v=20261225`),
   },
   // ohmyATS and Keka were removed from the case files on 2026-12-24 at her request: they’re her jobs, already in
   // The Story So Far (experience[] above), with no deck of their own, so they read as duplicates here.

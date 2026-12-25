@@ -159,7 +159,9 @@ two sections below describe code that is NOT on the page. Don't bring any of it 
   result, kicker and button. Side headings: a column as wide as the longest one (subgrid, so every row's text starts
   together), 18-28px gap; ≤1180px (card half-width) and phones: the heading above its text.
   Comintelli's "Looked at" step still names Value chain (from her deck), which her new framework list doesn't.
-  Roles in her words: Comintelli "Business Strategy Consultant", Dior "Omnichannel Analyst"; FIA WEC and AI Brand Perception roles still unknown.
+  Roles in her words: Comintelli "Business Strategy Consultant", Dior "Omnichannel Analyst"; from her CV (2026-12-24, her yes): AI
+  Brand Perception "Cuvée Noire’s brand audit and AI search visibility.", FIA WEC "Marketing and digital strategy: the
+  audience segments, the e-shop launch plan and app sign-ups."
   A missing field is hidden (dev console lists them on localhost), never a placeholder. Adding a case = one block in
   content.js `projects`. Links: #case/<slug> (slug, else id). GitHub Pages has
   no rewrites, so hash links, not /case/coop. On load the jump is redone after each ScrollTrigger refresh (lenis.resize()
@@ -236,14 +238,17 @@ two sections below describe code that is NOT on the page. Don't bring any of it 
   assets/decks/maya, not loaded. FIA WEC (global merchandising partner selection, Marketing): her UPDATED deck ("Copy
   of FIA WEC - GroupA-Team 3 - global merchandising partner.pdf", replaced the first one the same day), rendered with
   PyMuPDF to assets/decks/fia-wec/NN.jpg 1600x900; every line on its card is from the slides; button (her words):
-  "Take the merch beyond the track". Not in the deck, so not shown: her role, a school tag. Its forecasts disagree
+  "Take the merch beyond the track". Not in the deck, so not shown: a school tag (role: from her CV). Its forecasts disagree
   between slides (2029 net €3.27M on slides 2/15 vs €2.84M on slide 10; online share 33% vs 24%), so the card quotes
-  none. AI Brand Perception (id ai-brand-perception, link #case/ai-brand-perception, Marketing): her UPDATED deck
+  none. Decks replaced 2026-12-25 (her files): Coop Atlantique, redesigned ("Coop Atlantique Strategy (1).pdf", 19
+  slides; every card line still matches it except "an SEO/SEM keyword strategy", which is from her CV), and FIA WEC
+  (new cover, other slides unchanged). Their slide URLs carry ?v=20261225: change it when the images are replaced.
+  AI Brand Perception (id ai-brand-perception, link #case/ai-brand-perception, Marketing): her UPDATED deck
   "espresso yourself (4).pdf" (14 slides; replaced (3) the same day) rendered the same way to
   assets/decks/ai-brand-perception/; her TITLE everywhere (box, card, deck viewer), not the deck's own name; button
   (her words) "Spot the perception gap"; frameworks her six; kicker = slide 3's title "Paris Coffee Market"; question =
   her cover line ("Six brands, six identities:" / "does AI really know your café?"); every other line is from the slides. Not in the deck, so not shown:
-  her role, a school tag. Slide 11 calls Kitsuné's idea "brand stretching", which her framework list leaves out.
+  a school tag (role: from her CV). Slide 11 calls Kitsuné's idea "brand stretching", which her framework list leaves out.
   The box's front has NO label (2026-12-24: first its number went, then "Case files" and its brass holder, at
   her request; the section heading already says Case Studies). The divider tabs keep their counts.
   The box is caramel leather like the shelves (was manila; --file-* in .cases): grain on the box, tabs and front,
@@ -256,7 +261,10 @@ two sections below describe code that is NOT on the page. Don't bring any of it 
 - Plain HTML + CSS + ES modules. No build step, no framework.
 - Vendored libraries in `vendor/` (no CDN): GSAP 3.13 + ScrollTrigger, Lenis 1.1.13. (Three.js removed
   with the globe.)
-- Hosting: GitHub Pages from `main` (repo `harshithayeduvaka/harshitha-yeduvaka.github.io`).
+- Hosting (2026-12-24): repo `harshithaay/harshithay.github.io` (she renamed her GitHub account harshithayeduvaka →
+  harshithaay and the repo). A push to `main` deploys BOTH: Vercel, https://harshithay.vercel.app/ (the address on her
+  CV), and GitHub Pages, https://harshithaay.github.io/harshithay.github.io/. Her links: linkedin.com/in/harshithaay,
+  github.com/harshithaay. CV = resume.pdf (meta.resume has a ?v=: change it when the file is replaced).
 
 ## Run locally
 ```
@@ -329,9 +337,8 @@ Spacing: `--gutter`, `--rail-w`, `--pass-pad` (all clamp-based). Easing: `--ease
 ## Known gaps
 Open TODOs: `meta.portfolio` URL, more projects
 and their links, FormSubmit activation, OG image, favicon, sitemap, absolute canonical URL.
-Note: the repo is `harshitha-yeduvaka.github.io` under user `harshithayeduvaka`. The names
-differ, so GitHub Pages serves it as a project site at
-`harshithayeduvaka.github.io/harshitha-yeduvaka.github.io/` unless the repo is renamed (Phase 5).
+Note: repo `harshithay.github.io` under user `harshithaay`: the names differ, so GitHub Pages serves it as a project
+site (see Hosting). Her CV links the Vercel address.
 Headless-Chrome testing: the window can't go below 500px wide; test phones via an iframe of fixed width.
 Headless Chrome doesn't advance GSAP's ticker here: screenshot with --force-prefers-reduced-motion
 to see the composed final state.

@@ -6,7 +6,7 @@ import { doodles } from "./doodles.js?v=20261121b";
 import { initCup } from "./cup.js?v=20261121b";
 import {
   meta, about, kit, tools, experience, projects, casesUi, playlist, books,
-} from "./content.js?v=20261224o";
+} from "./content.js?v=20261225b";
 import { initRecipeBox } from "./recipe-box.js?v=20261224i";
 
 const { gsap, ScrollTrigger, Lenis } = window;
